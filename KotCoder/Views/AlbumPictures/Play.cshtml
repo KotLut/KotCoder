@@ -3,12 +3,18 @@
 @{
     ViewData["Title"] = Model.Album.Title;
 }
+@section Styles {
+    <link rel="stylesheet" href="~/css/player.css" asp-append-version="true" />
+}
 <section class="player">
     <div class="record-bar record-info">
-        <h1>@Model.Album.Title</h1>
-        <a asp-action="Index" asp-route-id="@Model.Album.Id">← К составу альбома</a>
+        <a asp-controller="Albums" asp-action="Index" asp-route-id="">← Полка с альбомами</a>
+        <a asp-action="Index" asp-route-id="@Model.Album.Id">Состав альбома →</a>
     </div>
-    <p class="player-author">@Model.Album.AuthorName</p>
+    <div class="record-bar album-heading">
+        <h1>@Model.Album.Title</h1>
+        <a asp-controller="Authors" asp-action="Profile" asp-route-id="@Model.Album.AuthorId">@Model.Album.AuthorName</a>
+    </div>
     @if (Model.Items.Count == 0)
     {
         <div class="empty">
@@ -20,26 +26,46 @@
     else
     {
         <noscript>Для показа альбома включите JavaScript в браузере.</noscript>
-        <div class="record-panel" id="player" hidden>
-            <div class="record-bar">
-                <h2 aria-live="polite"><small id="counter"></small> <span id="picture-title"></span></h2>
-                <label class="auto-mode">
-                    <input id="automatic" type="checkbox" autocomplete="off" disabled="@(Model.Items.Count == 1)" />
-                    Автопоказ
-                </label>
+        <div id="player" hidden>
+            <div class="toolbar">
+                <button id="previous" type="button" aria-label="Предыдущий разворот">←</button>
+                <span id="counter" aria-live="polite"></span>
+                <button id="next" type="button" aria-label="Следующий разворот">→</button>
+                <label><input id="automatic" type="checkbox" autocomplete="off" /> Автопоказ</label>
+                <button id="replay" type="button">↻ Повторить</button>
+                <button id="finish" type="button">Посмотреть сразу</button>
             </div>
-            <div class="screen" id="screen" tabindex="0" aria-label="Рисунок">
-                <pre><span id="measure" aria-hidden="true"></span><span id="drawing"></span></pre>
-            </div>
-            <p id="caption" aria-live="polite"></p>
-            <div class="record-actions">
-                <button id="previous" type="button">← Назад</button>
-                <button id="replay" type="button">Повторить рисунок</button>
-                <button id="finish" type="button">Показать сразу</button>
-                <button id="next" type="button" class="button">Далее →</button>
-            </div>
+            <div class="scrapbook" id="book" data-album="@Model.Album.Id"></div>
             <p id="playback-status" role="status"></p>
         </div>
+        <template id="spread">
+            <div class="spread">
+                <div class="page left-page"></div>
+                <div class="page right-page"></div>
+            </div>
+        </template>
+        <template id="photo">
+            <figure class="photo">
+                <button type="button" class="snapshot">
+                    <span class="art"><span class="lines"><span class="measure" aria-hidden="true"></span><span class="drawing"></span></span></span>
+                </button>
+                <figcaption>
+                    <span class="caption"></span>
+                    <span class="photo-actions">
+                        <button type="button" class="again" title="Повторить рисунок">↻</button>
+                        <button type="button" class="expand" title="Увеличить">⤢</button>
+                    </span>
+                </figcaption>
+            </figure>
+        </template>
+        <dialog id="viewer" aria-labelledby="picture-title">
+            <form method="dialog" class="record-bar">
+                <h2 id="picture-title"></h2>
+                <button aria-label="Закрыть" autofocus>✕</button>
+            </form>
+            <pre tabindex="0"><code></code></pre>
+            <p id="caption"></p>
+        </dialog>
         <script id="slides" type="application/json">@Json.Serialize(Model.Items.Select(item => new PlaybackSlide(item)))</script>
         <script src="~/js/player.js" asp-append-version="true" defer></script>
     }

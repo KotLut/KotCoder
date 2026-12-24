@@ -17,12 +17,16 @@ namespace KotCoder.Models
         /// <param name="title">Название альбома.</param>
         /// <param name="description">Описание альбома.</param>
         /// <param name="createdAt">Дата и время создания.</param>
+        /// <param name="pictureCount">Количество рисунков в альбоме.</param>
+        /// <param name="cover">Первый рисунок в порядке просмотра или null.</param>
         public Album(long id,
             long authorId,
             string authorName,
             string title,
             string? description,
-            DateTimeOffset createdAt)
+            DateTimeOffset createdAt,
+            long pictureCount,
+            Picture? cover)
         {
             _id = id;
             _authorId = authorId;
@@ -30,7 +34,15 @@ namespace KotCoder.Models
             _title = title;
             _description = description;
             _createdAt = createdAt;
+            PictureCount = pictureCount;
+            Cover = cover;
         }
+
+        /// <summary>Количество рисунков в альбоме.</summary>
+        public long PictureCount { get; }
+
+        /// <summary>Рисунок на обложке. У пустого альбома обложка не задана.</summary>
+        public Picture? Cover { get; }
 
         /// <summary>Идентификатор альбома.</summary>
         public long Id

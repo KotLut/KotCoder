@@ -7,8 +7,12 @@ namespace KotCoder.Data.Repositories
     public sealed class AlbumRepository
     {
         private const string SelectAlbums =
-            "SELECT a.Id, a.AuthorId, s.Name, a.Title, a.Description, a.CreatedAt " +
-            "FROM Albums AS a INNER JOIN Authors AS s ON s.Id = a.AuthorId ";
+            "SELECT p.Id, p.Title, p.EncodedData, p.Color, " +
+            "a.Id, a.AuthorId, s.Name, a.Title, a.Description, a.CreatedAt, " +
+            "(SELECT COUNT(*) FROM AlbumPictures WHERE AlbumId = a.Id) " +
+            "FROM Albums AS a INNER JOIN Authors AS s ON s.Id = a.AuthorId " +
+            "LEFT JOIN Pictures AS p ON p.Id = (SELECT PictureId FROM AlbumPictures " +
+            "WHERE AlbumId = a.Id ORDER BY Position LIMIT 1) ";
 
         private readonly DatabaseConnectionFactory _factory;
 
@@ -64,9 +68,10 @@ namespace KotCoder.Data.Repositories
         /// <returns>Альбом с данными автора.</returns>
         private static Album ReadAlbum(SqliteDataReader reader)
         {
-            string? description = reader.IsDBNull(4) ? null : reader.GetString(4);
-            return new Album(reader.GetInt64(0), reader.GetInt64(1), reader.GetString(2),
-                reader.GetString(3), description, reader.GetDateTimeOffset(5));
+            Picture? cover = reader.IsDBNull(0) ? null : PictureRepository.ReadPicture(reader);
+            string? description = reader.IsDBNull(8) ? null : reader.GetString(8);
+            return new Album(reader.GetInt64(4), reader.GetInt64(5), reader.GetString(6),
+                reader.GetString(7), description, reader.GetDateTimeOffset(9), reader.GetInt64(10), cover);
         }
 
         /// <summary>Добавляет альбом, если выбранный автор существует.</summary>

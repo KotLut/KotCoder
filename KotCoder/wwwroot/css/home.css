@@ -119,6 +119,7 @@ main em { font-style: normal; }
 }
 .tile:is(:hover, :focus-visible) { border-color: var(--tone); transform: translateY(-3px); }
 .tile h2 { margin: 4px 0 0; font-size: 22px; }
+.tile.albums h2 { padding-right: 28px; line-height: 1.2; }
 .tile p { color: var(--muted); font-size: 15px; }
 .tile svg { color: var(--tone); }
 .tile > svg { position: absolute; bottom: 32px; right: 24px; width: 22px; height: 22px; }

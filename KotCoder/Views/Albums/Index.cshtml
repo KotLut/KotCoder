@@ -1,22 +1,25 @@
 @model IReadOnlyList<KotCoder.Models.Album>
+@using KotCoder.ViewModels
 @{
     ViewData["Title"] = "Альбомы";
 }
-<section>
+@section Styles {
+    <link rel="stylesheet" href="~/css/albums.css" asp-append-version="true" />
+}
+<section class="shelf">
     <div class="record-bar">
         <h1>Альбомы</h1>
         <div class="record-actions">
-            <a class="play-link" asp-controller="Gifts" asp-action="Import">Открыть подарок .kot</a>
+            <a class="open-gift" asp-controller="Gifts" asp-action="Import">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C1 8 6 -3 12 8C18 -3 23 8 12 8Z"/></svg>
+                Открыть подарок .kot
+            </a>
             <a class="button" asp-action="Create">+ Создать альбом</a>
         </div>
     </div>
     @if (TempData["ExportError"] is string error)
     {
         <p class="validation-summary-errors" role="alert">@error</p>
-    }
-    @if (Model.Count > 0)
-    {
-        <p class="notice">В файл .kot входят рисунки, подписи, сведения об альбоме, имя и описание автора.</p>
     }
     @if (TempData["Message"] is string message)
     {
@@ -29,17 +32,57 @@
             <p>Создайте первый альбом и выберите его автора.</p>
         </div>
     }
-    @foreach (KotCoder.Models.Album album in Model)
+    else
     {
-        <article class="record-bar record-panel">
-            <partial name="_AlbumInfo" model="album" />
-            <div class="record-actions">
-                <a asp-controller="AlbumPictures" asp-action="Play" asp-route-id="@album.Id">▶ Смотреть</a>
-                <a asp-controller="AlbumPictures" asp-action="Index" asp-route-id="@album.Id">Состав</a>
-                <a asp-controller="Gifts" asp-action="Export" asp-route-id="@album.Id">Скачать .kot</a>
-                <a asp-action="Edit" asp-route-id="@album.Id">Изменить</a>
-                <a class="danger" asp-action="Delete" asp-route-id="@album.Id">Удалить</a>
-            </div>
-        </article>
+        <details class="shelf-help">
+            <summary>Как сменить обложку и подарить альбом?</summary>
+            <p>Обложкой служит первый рисунок. Открой «Состав» → «Подпись и порядок» и поставь нужный рисунок на позицию 1.</p>
+            <p>Чтобы подарить альбом, открой «Подробнее» → «Скачать .kot». В файл войдут рисунки, подписи, сведения об альбоме, имя и описание автора.</p>
+        </details>
+        <div class="volumes">
+            @foreach (KotCoder.Models.Album album in Model)
+            {
+                string count = HomeViewModel.CountLabel(album.PictureCount, "рисунок", "рисунка", "рисунков");
+                <article class="volume binding-@(album.Id % 4)" data-count="@album.PictureCount">
+                    <a class="book-stage" asp-controller="AlbumPictures" asp-action="Play" asp-route-id="@album.Id"
+                       aria-label="Смотреть альбом «@album.Title»" title="@album.Title">
+                        <div class="hardback">
+                            <div class="cover">
+                                <small>№ @album.Id.ToString("D2")</small>
+                                <div class="print">
+                                    @if (album.Cover != null)
+                                    {
+                                        <partial name="_Portrait" model="album.Cover" />
+                                    }
+                                    else
+                                    {
+                                        <div class="blank-print">^._.^</div>
+                                    }
+                                </div>
+                                <h2>@album.Title</h2>
+                                <span>@count</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a class="byline" asp-controller="Authors" asp-action="Profile" asp-route-id="@album.AuthorId">@album.AuthorName</a>
+                    <div class="book-actions">
+                        <a class="watch" asp-controller="AlbumPictures" asp-action="Play" asp-route-id="@album.Id">▶ Смотреть</a>
+                        <a asp-controller="AlbumPictures" asp-action="Index" asp-route-id="@album.Id">Состав</a>
+                    </div>
+                    <details class="book-info">
+                        <summary>Подробнее</summary>
+                        <h3>@album.Title</h3>
+                        <small>#@album.Id · @album.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</small>
+                        <p>@album.Description</p>
+                        <div class="record-actions">
+                            <a asp-controller="Gifts" asp-action="Export" asp-route-id="@album.Id">Скачать .kot</a>
+                            <a asp-action="Edit" asp-route-id="@album.Id">Изменить</a>
+                            <a class="danger" asp-action="Delete" asp-route-id="@album.Id">Удалить</a>
+                        </div>
+                    </details>
+                </article>
+            }
+        </div>
+        <script src="~/js/albums.js" asp-append-version="true" defer></script>
     }
 </section>

@@ -22,7 +22,7 @@
 @foreach (KotCoder.Models.AlbumPicture item in Model.Items)
 {
     <article class="record-panel record-info">
-        <small>Позиция @item.Position</small>
+        <small>Позиция @item.Position @(item.Position == 1 ? "· Обложка" : "")</small>
         <partial name="_Picture" model="item.Picture" />
         <p>@item.Caption</p>
         <div class="record-actions">

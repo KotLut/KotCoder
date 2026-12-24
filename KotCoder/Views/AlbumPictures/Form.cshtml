@@ -30,7 +30,7 @@
                 </select>
             }
             <span asp-validation-for="PictureId"></span>
-            <label asp-for="Position"></label> <small>от 1 до @Model.Maximum</small>
+            <label asp-for="Position"></label> <small>от 1 до @Model.Maximum · Первый рисунок станет обложкой.</small>
             <input asp-for="Position" type="number" min="1" max="@Model.Maximum" required />
             <span asp-validation-for="Position"></span>
             <label asp-for="Caption"></label> <small>необязательно · до 500 символов</small>

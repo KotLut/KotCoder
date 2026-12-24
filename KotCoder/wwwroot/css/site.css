@@ -117,41 +117,8 @@ footer { border-top: 1px solid var(--line); background: #171d26; color: var(--mu
     .codec-fields { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
 
-.player > .record-bar a, .play-link { color: var(--accent); }
-.player > .record-bar a:hover, .play-link:hover { text-decoration: underline; }
-.player h1, .player h2, .player-author, #caption { overflow-wrap: anywhere; }
-.player-author { color: var(--muted); margin-top: 6px; }
-.player h2 { margin: 0; min-width: 0; }
-#counter { margin-right: 10px; color: var(--accent); }
-.player .auto-mode { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-.player .auto-mode input { width: 20px; height: 20px; accent-color: var(--accent); }
-.player .screen { overflow: auto; height: clamp(240px, 42vh, 560px); border-radius: 12px; margin: 18px 0; background: #0b1119; }
-.player .screen pre {
-    position: relative;
-    top: 0;
-    display: grid;
-    align-content: safe center;
-    width: max-content;
-    min-height: 100%;
-    margin: 0 auto;
-    padding: 18px;
-    font: 18px/1.2 var(--mono);
-    font-variant-ligatures: none;
-    tab-size: 4;
-    white-space: pre;
-}
-.player .screen span { grid-area: 1 / 1; }
-#measure { visibility: hidden; user-select: none; }
-#caption { text-align: center; white-space: pre-wrap; min-height: 1.5em; opacity: 0; }
-#caption.shown { opacity: 1; transition: opacity .2s ease-out; }
-.player .record-actions { justify-content: center; margin-top: 18px; gap: 10px; }
-.player button:not(.button) { font: inherit; background: transparent; padding: 10px 16px; border: 1px solid #53667c; border-radius: 9px; color: inherit; cursor: pointer; }
-.player button:disabled { opacity: .45; cursor: default; }
-.player button:not(.button):enabled:hover { color: var(--accent); border-color: var(--accent); }
-#playback-status { text-align: center; color: var(--muted); font-size: 14px; margin-top: 12px; }
-@media (prefers-reduced-motion: reduce) {
-    #caption.shown { transition: none; }
-}
+.play-link { color: var(--accent); }
+.play-link:hover { text-decoration: underline; }
 
 /* Открытие подарка */
 .record-panel .gift-drop {
