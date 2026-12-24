@@ -4,7 +4,10 @@
 }
 <div class="record-bar record-info">
     <h1>@Model.Album.Title</h1>
-    <a class="button" asp-route="AddPicture" asp-route-id="@Model.Album.Id">+ Добавить рисунок</a>
+    <div class="record-actions">
+        <a class="play-link" asp-action="Play" asp-route-id="@Model.Album.Id">▶ Смотреть</a>
+        <a class="button" asp-route="AddPicture" asp-route-id="@Model.Album.Id">+ Добавить рисунок</a>
+    </div>
 </div>
 <p class="notice">@Model.Album.AuthorName · Рисунков в альбоме — @Model.Items.Count</p>
 <a asp-controller="Albums" asp-action="Index" asp-route-id="">← К альбомам</a>

@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Открыть подарок";
+}
+<section class="record-form">
+    <h1>Открыть подарок</h1>
+    <p class="notice">После импорта сразу начнётся просмотр альбома.</p>
+    <form class="record-panel" method="post" asp-action="Import" enctype="multipart/form-data">
+        <div asp-validation-summary="All" role="alert"></div>
+        <label for="file">Файл .kot</label>
+        <input id="file" name="file" type="file" accept=".kot" required aria-describedby="limits" />
+        <small id="limits">До 5 МиБ, 100 рисунков и 1 000 000 единиц UTF-16 после распаковки.</small>
+        <p class="notice">Каждый импорт создаёт отдельные копии автора, альбома и рисунков. Старые записи сохраняются.</p>
+        <div class="record-actions">
+            <button type="submit" class="button">Импортировать и смотреть</button>
+            <a asp-controller="Albums" asp-action="Index">Отмена</a>
+        </div>
+    </form>
+</section>

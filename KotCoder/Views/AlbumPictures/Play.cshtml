@@ -1,0 +1,46 @@
+@model KotCoder.ViewModels.AlbumContentsViewModel
+@using KotCoder.ViewModels
+@{
+    ViewData["Title"] = Model.Album.Title;
+}
+<section class="player">
+    <div class="record-bar record-info">
+        <h1>@Model.Album.Title</h1>
+        <a asp-action="Index" asp-route-id="@Model.Album.Id">← К составу альбома</a>
+    </div>
+    <p class="player-author">@Model.Album.AuthorName</p>
+    @if (Model.Items.Count == 0)
+    {
+        <div class="empty">
+            <h2>В альбоме пока нет рисунков</h2>
+            <p>Добавьте первый рисунок из библиотеки, чтобы начать просмотр.</p>
+            <a asp-route="AddPicture" asp-route-id="@Model.Album.Id">Добавить рисунок</a>
+        </div>
+    }
+    else
+    {
+        <noscript>Для показа альбома включите JavaScript в браузере.</noscript>
+        <div class="record-panel" id="player" hidden>
+            <div class="record-bar">
+                <h2 aria-live="polite"><small id="counter"></small> <span id="picture-title"></span></h2>
+                <label class="auto-mode">
+                    <input id="automatic" type="checkbox" autocomplete="off" disabled="@(Model.Items.Count == 1)" />
+                    Автопоказ
+                </label>
+            </div>
+            <div class="screen" id="screen" tabindex="0" aria-label="Рисунок">
+                <pre><span id="measure" aria-hidden="true"></span><span id="drawing"></span></pre>
+            </div>
+            <p id="caption" aria-live="polite"></p>
+            <div class="record-actions">
+                <button id="previous" type="button">← Назад</button>
+                <button id="replay" type="button">Повторить рисунок</button>
+                <button id="finish" type="button">Показать сразу</button>
+                <button id="next" type="button" class="button">Далее →</button>
+            </div>
+            <p id="playback-status" role="status"></p>
+        </div>
+        <script id="slides" type="application/json">@Json.Serialize(Model.Items.Select(item => new PlaybackSlide(item)))</script>
+        <script src="~/js/player.js" asp-append-version="true" defer></script>
+    }
+</section>

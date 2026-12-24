@@ -37,13 +37,31 @@ namespace KotCoder.Controllers
         [HttpGet]
         public IActionResult Index([FromRoute] long id)
         {
+            return ShowAlbum(id, "Index");
+        }
+
+        /// <summary>Открывает анимированный просмотр в порядке позиций альбома.</summary>
+        /// <param name="id">Ключ альбома.</param>
+        /// <returns>Страница просмотра или ответ 404.</returns>
+        [HttpGet("Play")]
+        public IActionResult Play([FromRoute] long id)
+        {
+            return ShowAlbum(id, "Play");
+        }
+
+        /// <summary>Получает альбом и его рисунки для выбранного представления.</summary>
+        /// <param name="id">Ключ альбома.</param>
+        /// <param name="viewName">Имя представления состава или просмотра.</param>
+        /// <returns>Представление с рисунками или ответ 404.</returns>
+        private IActionResult ShowAlbum(long id, string viewName)
+        {
             Album? album = _albums.Find(id);
             if (album == null)
             {
                 return NotFound();
             }
 
-            return View(new AlbumContentsViewModel(album, _links.GetItems(id)));
+            return View(viewName, new AlbumContentsViewModel(album, _links.GetItems(id)));
         }
 
         /// <summary>Предлагает выбрать рисунок или изменить его размещение.</summary>
