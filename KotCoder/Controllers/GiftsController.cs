@@ -66,6 +66,56 @@ namespace KotCoder.Controllers
         [HttpPost]
         public IActionResult Import(IFormFile? file)
         {
+            KotAlbum? album = ReadFile(file);
+            if (album == null)
+            {
+                return View();
+            }
+
+            try
+            {
+                long id = _gifts.Insert(album);
+                return RedirectToAction("Play", "AlbumPictures", new { id });
+            }
+            catch (SqliteException exception)
+            {
+                _logger.LogError(exception, "Ошибка записи подарочного альбома");
+                ModelState.AddModelError("", "Не удалось сохранить альбом. Импорт отменён. Повторите попытку.");
+            }
+
+            return View();
+        }
+
+        /// <summary>Проверяет подарок и показывает обложку без записи в базу.</summary>
+        /// <param name="file">Выбранный файл .kot.</param>
+        /// <returns>Данные альбома или сообщение об ошибке.</returns>
+        [HttpPost]
+        public IActionResult Preview(IFormFile? file)
+        {
+            KotAlbum? album = ReadFile(file);
+            if (album == null)
+            {
+                string? error = ModelState.Values.SelectMany(value => value.Errors)
+                    .FirstOrDefault()?.ErrorMessage;
+                return BadRequest(new { error = error ?? "Проверьте файл." });
+            }
+
+            KotPicture? cover = album.Pictures.FirstOrDefault();
+            return Json(new
+            {
+                album.Title,
+                album.Author,
+                count = album.Pictures.Length,
+                art = cover == null ? null : RleCodec.Decode(cover.EncodedData),
+                color = cover?.Color
+            });
+        }
+
+        /// <summary>Проверяет размер, расширение и содержимое подарка.</summary>
+        /// <param name="file">Загруженный файл.</param>
+        /// <returns>Проверенный альбом или null при ошибке.</returns>
+        private KotAlbum? ReadFile(IFormFile? file)
+        {
             if (file == null || file.Length == 0)
             {
                 ModelState.AddModelError("", "Выберите непустой файл .kot.");
@@ -81,15 +131,13 @@ namespace KotCoder.Controllers
 
             if (!ModelState.IsValid || file == null)
             {
-                return View();
+                return null;
             }
 
             try
             {
                 using Stream stream = file.OpenReadStream();
-                KotAlbum album = KotFileService.Import(stream);
-                long id = _gifts.Insert(album);
-                return RedirectToAction("Play", "AlbumPictures", new { id });
+                return KotFileService.Import(stream);
             }
             catch (InvalidDataException exception)
             {
@@ -100,13 +148,8 @@ namespace KotCoder.Controllers
                 _logger.LogError(exception, "Не удалось прочитать файл альбома");
                 ModelState.AddModelError("", "Не удалось прочитать файл. Выберите его заново.");
             }
-            catch (SqliteException exception)
-            {
-                _logger.LogError(exception, "Ошибка записи подарочного альбома");
-                ModelState.AddModelError("", "Не удалось сохранить альбом. Импорт отменён. Повторите попытку.");
-            }
 
-            return View();
+            return null;
         }
     }
 }

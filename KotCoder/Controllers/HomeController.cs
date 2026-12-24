@@ -1,19 +1,25 @@
+using KotCoder.Data.Repositories;
 using Microsoft.AspNetCore.Mvc;
 
 namespace KotCoder.Controllers
 {
-    /// <summary>
-    /// Обрабатывает запросы к разделу «Главная».
-    /// </summary>
+    /// <summary>Показывает сводку библиотеки на главной странице.</summary>
     public class HomeController : Controller
     {
-        /// <summary>
-        /// Открывает главную страницу.
-        /// </summary>
-        /// <returns>Представление раздела «Главная».</returns>
+        private readonly HomeRepository _home;
+
+        /// <summary>Подключает источник данных главной страницы.</summary>
+        /// <param name="home">Репозиторий сводки.</param>
+        public HomeController(HomeRepository home)
+        {
+            _home = home;
+        }
+
+        /// <summary>Запрашивает актуальные счётчики и рисунки.</summary>
+        /// <returns>Главная страница с колодой.</returns>
         public IActionResult Index()
         {
-            return View();
+            return View(_home.GetOverview());
         }
     }
 }

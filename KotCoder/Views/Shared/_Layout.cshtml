@@ -1,5 +1,6 @@
 @{
     string? current = ViewContext.RouteData.Values["controller"]?.ToString();
+    bool home = current == "Home";
 }
 <!DOCTYPE html>
 <html lang="ru">
@@ -8,26 +9,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@ViewData["Title"] — KotCoder</title>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @if (home)
+    {
+        <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+    }
 </head>
 <body>
     <header>
         <div class="wrap bar">
-            <a class="brand" asp-controller="Home" asp-action="Index">
+            <a class="brand" asp-controller="Home" asp-action="Index" aria-label="KotCoder — Главная">
                 <span aria-hidden="true">^._.^</span>
                 KotCoder
             </a>
             <nav aria-label="Основная навигация">
-                <a asp-controller="Home" asp-action="Index" aria-current="@(current == "Home" ? "page" : null)">Главная</a>
-                <a asp-controller="Albums" asp-action="Index" aria-current="@(current == "Albums" || current == "AlbumPictures" || current == "Gifts" ? "page" : null)">Альбомы</a>
-                <a asp-controller="Pictures" asp-action="Index" aria-current="@(current == "Pictures" ? "page" : null)">Библиотека</a>
-                <a asp-controller="Authors" asp-action="Index" aria-current="@(current == "Authors" ? "page" : null)">Авторы</a>
-                <a asp-controller="Codec" asp-action="Index" aria-current="@(current == "Codec" ? "page" : null)">Кодировщик</a>
+                @if (!home)
+                {
+                    <a asp-controller="Home" asp-action="Index">Главная</a>
+                }
+                <a class="authors" asp-controller="Authors" asp-action="Index" aria-current="@(current == "Authors" ? "page" : null)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.7"/><path d="M4.5 20v-1a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v1"/></svg>Авторы</a>
+                <a class="albums" asp-controller="Albums" asp-action="Index" aria-current="@(current == "Albums" || current == "AlbumPictures" || current == "Gifts" ? "page" : null)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 3v18m4-13h4"/></svg>Альбомы</a>
+                <a class="library" asp-controller="Pictures" asp-action="Index" aria-current="@(current == "Pictures" ? "page" : null)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m3 17 5-4 3 2 5-5 5 6"/></svg>Библиотека</a>
+                <a class="coder" asp-controller="Codec" asp-action="Index" aria-current="@(current == "Codec" ? "page" : null)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg>Кодировщик</a>
             </nav>
         </div>
     </header>
     <main class="wrap">
         @RenderBody()
     </main>
-    <footer class="wrap"><span>KotCoder</span>Шифратор повышенной пушистости</footer>
+    <footer>© KotLut, 2026</footer>
 </body>
 </html>

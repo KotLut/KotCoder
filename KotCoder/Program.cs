@@ -17,6 +17,7 @@ namespace KotCoder
             WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
             builder.Services.AddControllersWithViews();
             builder.Services.AddSingleton<DatabaseConnectionFactory>();
+            builder.Services.AddScoped<HomeRepository>();
             builder.Services.AddScoped<AuthorRepository>();
             builder.Services.AddScoped<AlbumRepository>();
             builder.Services.AddScoped<PictureRepository>();

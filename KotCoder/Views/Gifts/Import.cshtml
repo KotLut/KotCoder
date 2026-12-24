@@ -3,16 +3,32 @@
 }
 <section class="record-form">
     <h1>Открыть подарок</h1>
-    <p class="notice">После импорта сразу начнётся просмотр альбома.</p>
-    <form class="record-panel" method="post" asp-action="Import" enctype="multipart/form-data">
+    <form class="record-panel" id="gift" method="post" asp-action="Import" enctype="multipart/form-data"
+          data-preview="@Url.Action("Preview")" data-limit="@KotCoder.Services.KotFileService.MaxBytes">
         <div asp-validation-summary="All" role="alert"></div>
-        <label for="file">Файл .kot</label>
-        <input id="file" name="file" type="file" accept=".kot" required aria-describedby="limits" />
-        <small id="limits">До 5 МиБ, 100 рисунков и 1 000 000 единиц UTF-16 после распаковки.</small>
-        <p class="notice">Каждый импорт создаёт отдельные копии автора, альбома и рисунков. Старые записи сохраняются.</p>
+        <label class="gift-drop" for="file">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C1 8 6 -3 12 8C18 -3 23 8 12 8Z"/>
+            </svg>
+            <strong>Перетащи сюда файл .kot</strong>
+            <span>Выбрать файл</span>
+            <input id="file" name="file" type="file" accept=".kot" required aria-describedby="limits" />
+        </label>
+        <small id="limits">До 5 МиБ и 100 рисунков. После распаковки — до 1 000 000 единиц UTF-16.</small>
+        <p id="gift-status" role="status"></p>
+        <div class="gift-preview" hidden>
+            <div class="gift-cover"><pre></pre></div>
+            <div class="record-info">
+                <h2></h2>
+                <p id="gift-author"></p>
+                <p id="gift-count"></p>
+            </div>
+        </div>
+        <p class="notice">После импорта начнётся просмотр. Автор, альбом и рисунки сохранятся как отдельные копии.</p>
         <div class="record-actions">
             <button type="submit" class="button">Импортировать и смотреть</button>
             <a asp-controller="Albums" asp-action="Index">Отмена</a>
         </div>
     </form>
 </section>
+<script src="~/js/gift.js" asp-append-version="true" defer></script>

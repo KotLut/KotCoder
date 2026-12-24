@@ -1,38 +1,127 @@
+@model KotCoder.ViewModels.HomeViewModel
+@using KotCoder.Models
+@using KotCoder.ViewModels
+@using System.Globalization
 @{
     ViewData["Title"] = "Главная";
+    int count = Math.Max(1, Model.Pictures.Count);
+    int index = 0;
+    Picture? picture = null;
 }
 <section class="hero">
-    <div>
+    <div class="intro">
         <p class="prompt">~/kotcoder <b>&gt;</b></p>
-        <h1>KotCoder<span>_</span></h1>
+        <h1>KotCoder<span aria-hidden="true">_</span></h1>
         <p class="lead">Создавай, кодируй и дари ASCII-альбомы</p>
+        <div class="quick">
+            <a class="button" asp-controller="Albums" asp-action="Create"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>Создать альбом</a>
+            <a class="button gift" asp-controller="Gifts" asp-action="Import"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8C1 8 6-3 12 8c6-11 11 0 0 0Z"/></svg>Открыть подарок .kot</a>
+        </div>
     </div>
-    <figure>
-        <figcaption><i></i><i></i><i></i>kot.txt</figcaption>
-        <pre role="img" aria-label="ASCII-кот за ноутбуком">
-      /\_____/\
+    <div class="showcase" aria-label="Последние рисунки" role="region">
+        <div class="deck">
+            @for (index = 0; index < count; index++)
+            {
+                picture = Model.Pictures.ElementAtOrDefault(index);
+                <figure class="sheet" data-slot="@index" aria-hidden="@(index == 0 ? "false" : "true")">
+                    <div class="terminal">
+                        <figcaption><i></i><i></i><i></i><span>@(picture?.Title ?? "kot.txt")</span></figcaption>
+                        <div class="art-box">
+                            @if (picture == null)
+                            {
+                                <pre role="img" aria-label="ASCII-кот за ноутбуком"><code>      /\_____/\
      /  o   o  \     <em>мяу!</em>
     ( ==  ^  == )
      /|---------|     _
     / |  <em>&gt;_</em>     |    / )
    (  |         |___/ /
-    \_|_________|____/</pre>
-    </figure>
+    \_|_________|____/</code></pre>
+                            }
+                            else
+                            {
+                                <partial name="_Preview" model="picture" />
+                            }
+                        </div>
+                    </div>
+                </figure>
+            }
+        </div>
+        @if (count > 1)
+        {
+            <div class="deck-controls" role="group" aria-label="Выбрать рисунок">
+                @for (index = 0; index < count; index++)
+                {
+                    <button class="dot" type="button" aria-label="@Model.Pictures[index].Title" aria-pressed="@(index == 0 ? "true" : "false")"></button>
+                }
+                <button class="pause" type="button" aria-label="Приостановить смену рисунков" aria-pressed="false"></button>
+            </div>
+        }
+        <p class="signature">// Шифратор повышенной пушистости</p>
+    </div>
 </section>
-<section aria-label="Разделы" class="cards">
-    <a class="card" asp-controller="Albums" asp-action="Index">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="6" width="16" height="15" rx="2"/><path d="M2 17V5a2 2 0 0 1 2-2h13M9 10h8"/></svg>
-        <h2>Альбомы</h2>
-        <p>Подборки рисунков с подписями и порядком показа.</p>
-    </a>
-    <a class="card" asp-controller="Pictures" asp-action="Index">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 18 5-5 3 3 5-6 6 7"/></svg>
-        <h2>Библиотека</h2>
-        <p>Коллекция ASCII-рисунков для всех альбомов.</p>
-    </a>
-    <a class="card" asp-controller="Authors" asp-action="Index">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
+<section class="sections" aria-label="Разделы">
+    <a class="tile authors" asp-controller="Authors" asp-action="Index">
+        <div class="visual avatars" aria-hidden="true">
+            @foreach (Author author in Model.Authors)
+            {
+                <span class="avatar tone-@(author.Id % 4)" title="@author.Name">@StringInfo.GetNextTextElement(author.Name).ToUpperInvariant()</span>
+            }
+            @if (Model.AuthorCount > 3)
+            {
+                <span class="avatar extra">+@(Model.AuthorCount - 3)</span>
+            }
+            @if (Model.AuthorCount == 0)
+            {
+                <span class="avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.7"/><path d="M4.5 20v-1a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v1"/></svg></span><span class="avatar mascot">^._.^</span><span class="avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.7"/><path d="M4.5 20v-1a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v1"/></svg></span>
+            }
+        </div>
         <h2>Авторы</h2>
-        <p>Имена и описания создателей альбомов.</p>
+        <p>@HomeViewModel.CountLabel(Model.AuthorCount, "автор", "автора", "авторов")</p>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+    </a>
+    <a class="tile albums" asp-controller="Albums" asp-action="Index">
+        <div class="visual covers" aria-hidden="true">
+            @foreach (int slot in new[] { 1, 2, 0 })
+            {
+                picture = Model.Covers.ElementAtOrDefault(slot);
+                <div class="book">
+                    @if (picture != null)
+                    {
+                        <partial name="_Preview" model="picture" />
+                    }
+                    else
+                    {
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 3v18m4-13h4"/></svg>
+                    }
+                </div>
+            }
+        </div>
+        <h2>Альбомы</h2>
+        <p>@HomeViewModel.CountLabel(Model.AlbumCount, "альбом", "альбома", "альбомов")</p>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+    </a>
+    <a class="tile library" asp-controller="Pictures" asp-action="Index">
+        <div class="visual" aria-hidden="true">
+            <div class="mosaic">
+                @for (index = 0; index < 4; index++)
+                {
+                    picture = Model.Pictures.ElementAtOrDefault(index);
+                    <div>
+                        @if (picture != null)
+                        {
+                            <partial name="_Preview" model="picture" />
+                        }
+                        else
+                        {
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m3 17 5-4 3 2 5-5 5 6"/></svg>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+        <h2>Библиотека</h2>
+        <p>@HomeViewModel.CountLabel(Model.PictureCount, "рисунок", "рисунка", "рисунков")</p>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
     </a>
 </section>
+<script src="~/js/home.js" asp-append-version="true" defer></script>
