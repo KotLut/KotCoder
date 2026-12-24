@@ -1,0 +1,13 @@
+@model KotCoder.Models.Picture
+@{
+    string? art = KotCoder.Services.RleCodec.Decode(Model.EncodedData);
+}
+<h2>@Model.Title <small>#@Model.Id</small></h2>
+@if (art == null)
+{
+    <p role="alert">Не удалось прочитать рисунок.</p>
+}
+else
+{
+    <pre class="ascii-art" style="color: @Model.Color"><code>@art</code></pre>
+}

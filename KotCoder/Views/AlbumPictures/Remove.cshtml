@@ -1,0 +1,17 @@
+@model KotCoder.Models.AlbumPicture
+@{
+    ViewData["Title"] = "Убрать из альбома";
+}
+<section class="record-form">
+    <h1>Убрать из альбома?</h1>
+    <div class="record-panel record-info">
+        <partial name="_Picture" model="Model.Picture" />
+        <p>@Model.Caption</p>
+        <p>Подпись в этом альбоме удалится. Оригинал и другие альбомы сохранятся.</p>
+        <div asp-validation-summary="ModelOnly" role="alert"></div>
+        <form class="record-actions" method="post" asp-action="Remove" asp-route-id="@Model.AlbumId" asp-route-pictureId="@Model.Picture.Id">
+            <button type="submit" class="button remove">Убрать из альбома</button>
+            <a asp-action="Index" asp-route-id="@Model.AlbumId">Отмена</a>
+        </form>
+    </div>
+</section>

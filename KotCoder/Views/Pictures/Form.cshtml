@@ -1,0 +1,27 @@
+@model KotCoder.ViewModels.PictureFormViewModel
+@{
+    bool editing = string.Equals(ViewContext.RouteData.Values["action"]?.ToString(), "Edit", StringComparison.OrdinalIgnoreCase);
+    ViewData["Title"] = editing ? "Изменить рисунок" : "Новый рисунок";
+}
+<section class="record-form">
+    <h1>@ViewData["Title"]</h1>
+    @if (editing)
+    {
+        <p class="notice">Изменения появятся во всех альбомах с этим рисунком.</p>
+    }
+    <form class="record-panel" method="post" asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@(ViewContext.RouteData.Values["id"])">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" required maxlength="150" />
+        <span asp-validation-for="Title"></span>
+        <label asp-for="Art"></label> <small>до 100 000 символов</small>
+        <textarea asp-for="Art" class="ascii-art" rows="10" wrap="off" spellcheck="false" required maxlength="@KotCoder.Services.RleCodec.MaxLength"></textarea>
+        <span asp-validation-for="Art"></span>
+        <label asp-for="Color"></label>
+        <input asp-for="Color" type="color" required />
+        <span asp-validation-for="Color"></span>
+        <div class="record-actions">
+            <button type="submit" class="button">Сохранить</button>
+            <a asp-action="Index">Отмена</a>
+        </div>
+    </form>
+</section>

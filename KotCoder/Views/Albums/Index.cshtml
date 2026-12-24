@@ -23,6 +23,7 @@
         <article class="record-bar record-panel">
             <partial name="_AlbumInfo" model="album" />
             <div class="record-actions">
+                <a asp-controller="AlbumPictures" asp-action="Index" asp-route-id="@album.Id">Состав</a>
                 <a asp-action="Edit" asp-route-id="@album.Id">Изменить</a>
                 <a class="danger" asp-action="Delete" asp-route-id="@album.Id">Удалить</a>
             </div>

@@ -1,0 +1,30 @@
+@model KotCoder.ViewModels.AlbumContentsViewModel
+@{
+    ViewData["Title"] = Model.Album.Title;
+}
+<div class="record-bar record-info">
+    <h1>@Model.Album.Title</h1>
+    <a class="button" asp-route="AddPicture" asp-route-id="@Model.Album.Id">+ Добавить рисунок</a>
+</div>
+<p class="notice">@Model.Album.AuthorName · Рисунков в альбоме — @Model.Items.Count</p>
+<a asp-controller="Albums" asp-action="Index" asp-route-id="">← К альбомам</a>
+@if (TempData["Message"] is string message)
+{
+    <p class="notice" role="status">@message</p>
+}
+@if (Model.Items.Count == 0)
+{
+    <div class="empty"><h2>В альбоме пока нет рисунков</h2></div>
+}
+@foreach (KotCoder.Models.AlbumPicture item in Model.Items)
+{
+    <article class="record-panel record-info">
+        <small>Позиция @item.Position</small>
+        <partial name="_Picture" model="item.Picture" />
+        <p>@item.Caption</p>
+        <div class="record-actions">
+            <a asp-route="EditPlacement" asp-route-id="@item.AlbumId" asp-route-pictureId="@item.Picture.Id">Подпись и порядок</a>
+            <a class="danger" asp-action="Remove" asp-route-id="@item.AlbumId" asp-route-pictureId="@item.Picture.Id">Убрать из альбома</a>
+        </div>
+    </article>
+}

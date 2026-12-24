@@ -1,0 +1,48 @@
+@model KotCoder.ViewModels.AlbumPictureFormViewModel
+@{
+    object? albumId = ViewContext.RouteData.Values["id"];
+    object? pictureId = ViewContext.RouteData.Values["pictureId"];
+    bool editing = pictureId != null;
+    ViewData["Title"] = editing ? "Подпись и порядок" : "Добавить рисунок";
+}
+<section class="record-form record-info">
+    <h1>@ViewData["Title"]</h1>
+    <p>@Model.AlbumTitle</p>
+    <form class="record-panel" method="post" asp-route="@(editing ? "EditPlacement" : "AddPicture")" asp-route-id="@albumId" asp-route-pictureId="@pictureId">
+        <div asp-validation-summary="ModelOnly" role="alert"></div>
+        @if (Model.Choices.Count == 0)
+        {
+            <p>Нет доступных рисунков. Библиотека пуста или все рисунки уже в альбоме.</p>
+            <a asp-controller="Pictures" asp-action="Create" asp-route-id="">Добавить в библиотеку</a>
+        }
+        else
+        {
+            @if (editing)
+            {
+                <h2>@Model.Choices[0].Text</h2>
+                <input type="hidden" name="PictureId" value="@pictureId" />
+            }
+            else
+            {
+                <label asp-for="PictureId"></label>
+                <select asp-for="PictureId" asp-items="Model.Choices" required>
+                    <option value="">Выберите рисунок</option>
+                </select>
+            }
+            <span asp-validation-for="PictureId"></span>
+            <label asp-for="Position"></label> <small>от 1 до @Model.Maximum</small>
+            <input asp-for="Position" type="number" min="1" max="@Model.Maximum" required />
+            <span asp-validation-for="Position"></span>
+            <label asp-for="Caption"></label> <small>необязательно · до 500 символов</small>
+            <textarea asp-for="Caption" rows="3" maxlength="500"></textarea>
+            <span asp-validation-for="Caption"></span>
+        }
+        <div class="record-actions">
+            @if (Model.Choices.Count > 0)
+            {
+                <button type="submit" class="button">Сохранить</button>
+            }
+            <a asp-action="Index" asp-route-id="@albumId">К альбому</a>
+        </div>
+    </form>
+</section>

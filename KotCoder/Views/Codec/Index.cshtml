@@ -1,0 +1,35 @@
+@model KotCoder.ViewModels.CodecViewModel
+@using KotCoder.Services
+@{
+    ViewData["Title"] = "Кодировщик";
+}
+<section class="codec">
+    <div class="record-bar">
+        <h1>Кодировщик</h1>
+        <a asp-action="Index" asp-route-id="">Очистить поля</a>
+    </div>
+    <p>RLE записывает каждую группу одинаковых символов как <code>количество:символ</code>.</p>
+    <p>Например, <code>***77</code> превращается в <code>3:*2:7</code>. Библиотека при этом не меняется.</p>
+    @if (ViewData["Status"] is string status)
+    {
+        <p class="notice" role="status">@status</p>
+    }
+    <div class="codec-fields">
+        <form class="record-panel" method="post" asp-action="Encode" asp-route-id="">
+            <label asp-for="Art"></label>
+            <textarea asp-for="Art" class="ascii-art" rows="12" wrap="off" spellcheck="false"
+                      maxlength="@RleCodec.MaxLength" aria-describedby="art-help art-error" required></textarea>
+            <span id="art-error" asp-validation-for="Art" role="alert"></span>
+            <small id="art-help">Пробелы и отступы сохраняются. Лимит — 100 000 единиц UTF-16.</small>
+            <button type="submit" class="button">Кодировать</button>
+        </form>
+        <form class="record-panel" method="post" asp-action="Decode" asp-route-id="">
+            <label asp-for="Data"></label>
+            <textarea asp-for="Data" class="ascii-art" rows="12" wrap="off" spellcheck="false"
+                      maxlength="@RleDisplay.MaxLength" aria-describedby="data-help data-error" required></textarea>
+            <span id="data-error" asp-validation-for="Data" role="alert"></span>
+            <small id="data-help">Переносы строк — \r и \n, табуляция — \t, обратная косая черта — \\.</small>
+            <button type="submit" class="button">Декодировать</button>
+        </form>
+    </div>
+</section>

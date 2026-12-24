@@ -1,0 +1,23 @@
+@model KotCoder.Models.Picture
+@{
+    ViewData["Title"] = "Удаление рисунка";
+}
+<section class="record-form">
+    <h1>Удаление рисунка</h1>
+    <div class="record-panel record-info">
+        <partial name="_Picture" model="Model" />
+        <div asp-validation-summary="ModelOnly" role="alert"></div>
+        @if (ViewData.ModelState.IsValid)
+        {
+            <p>Удалить оригинал из библиотеки? Восстановить его не получится.</p>
+            <form method="post" asp-action="Delete" asp-route-id="@Model.Id" class="record-actions">
+                <button type="submit" class="button remove">Удалить рисунок</button>
+                <a asp-action="Index">Отмена</a>
+            </form>
+        }
+        else
+        {
+            <a asp-action="Index">К библиотеке</a>
+        }
+    </div>
+</section>

@@ -19,6 +19,8 @@ namespace KotCoder
             builder.Services.AddSingleton<DatabaseConnectionFactory>();
             builder.Services.AddScoped<AuthorRepository>();
             builder.Services.AddScoped<AlbumRepository>();
+            builder.Services.AddScoped<PictureRepository>();
+            builder.Services.AddScoped<AlbumPictureRepository>();
 
             WebApplication app = builder.Build();
             DatabaseInitializer.Initialize(app.Services.GetRequiredService<DatabaseConnectionFactory>());

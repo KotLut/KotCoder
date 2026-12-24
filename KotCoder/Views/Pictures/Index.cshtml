@@ -1,12 +1,30 @@
+@model IReadOnlyList<KotCoder.Models.Picture>
 @{
     ViewData["Title"] = "Библиотека";
 }
-<section class="section">
+<div class="record-bar">
     <h1>Библиотека</h1>
+    <a class="button" asp-action="Create">+ Добавить рисунок</a>
+</div>
+@if (TempData["Message"] is string message)
+{
+    <p class="notice" role="status">@message</p>
+}
+@if (Model.Count == 0)
+{
     <div class="empty">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 18 5-5 3 3 5-6 6 7"/></svg>
         <h2>Здесь пока нет рисунков</h2>
-        <p>Один рисунок можно будет добавить в разные альбомы. Для каждого альбома предусмотрена своя подпись.</p>
-        <a asp-controller="Home" asp-action="Index">← На главную</a>
+        <p>Добавьте рисунок, затем откройте «Состав» в нужном альбоме.</p>
     </div>
-</section>
+}
+@foreach (KotCoder.Models.Picture picture in Model)
+{
+    <article class="record-panel record-info">
+        <partial name="_Picture" model="picture" />
+        <div class="record-actions">
+            <a asp-controller="Codec" asp-action="Index" asp-route-id="@picture.Id">Открыть в кодировщике</a>
+            <a asp-action="Edit" asp-route-id="@picture.Id">Изменить</a>
+            <a class="danger" asp-action="Delete" asp-route-id="@picture.Id">Удалить</a>
+        </div>
+    </article>
+}

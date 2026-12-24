@@ -18,9 +18,10 @@
             </a>
             <nav aria-label="Основная навигация">
                 <a asp-controller="Home" asp-action="Index" aria-current="@(current == "Home" ? "page" : null)">Главная</a>
-                <a asp-controller="Albums" asp-action="Index" aria-current="@(current == "Albums" ? "page" : null)">Альбомы</a>
+                <a asp-controller="Albums" asp-action="Index" aria-current="@(current == "Albums" || current == "AlbumPictures" ? "page" : null)">Альбомы</a>
                 <a asp-controller="Pictures" asp-action="Index" aria-current="@(current == "Pictures" ? "page" : null)">Библиотека</a>
                 <a asp-controller="Authors" asp-action="Index" aria-current="@(current == "Authors" ? "page" : null)">Авторы</a>
+                <a asp-controller="Codec" asp-action="Index" aria-current="@(current == "Codec" ? "page" : null)">Кодировщик</a>
             </nav>
         </div>
     </header>
