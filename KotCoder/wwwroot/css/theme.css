@@ -1,0 +1,133 @@
+/* Общий переключатель */
+#theme-toggle {
+    width: 38px;
+    height: 38px;
+    flex: none;
+    padding: 8px;
+    color: #f2c577;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 10px;
+    cursor: pointer;
+}
+#theme-toggle svg { display: block; width: 100%; height: 100%; color: inherit; }
+#theme-toggle:hover { border-color: currentColor; }
+#theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#theme-toggle .moon, [data-theme="light"] #theme-toggle .sun { display: none; }
+[data-theme="light"] #theme-toggle .moon { display: block; }
+[data-theme="light"] #theme-toggle { color: #66518d; }
+@media (min-width: 841px) and (max-width: 1030px) {
+    nav { gap: 14px; font-size: 15px; }
+    nav .coder { padding-left: 14px; }
+}
+@media (max-width: 840px) {
+    .bar { position: relative; }
+    #theme-toggle { position: absolute; top: 17px; right: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+    @supports not selector(::view-transition-new(root)) {
+        body, header, footer, .record-panel, .editor, .empty { transition: background-color .35s, color .35s; }
+    }
+}
+
+/* Рисунки сохраняют выбранный автором цвет в обеих темах. */
+.record-panel pre.dark-ink, .terminal:has(.dark-ink),
+.covers .book:has(.dark-ink), .mosaic > div:has(.dark-ink) { background: #fffaf0; }
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --accent: #128d7a;
+    --amber: #b57919;
+    --violet: #8060c8;
+    --blue: #347dc1;
+    --muted: #737782;
+    --line: #dedad2;
+    --panel: #fffdf9;
+    --text: #292d35;
+    --soft: #605f67;
+    --link: #0c7162;
+    --error: #ae3450;
+    --shadow: 0 5px 16px #5942220c, 0 2px 4px #59422206;
+}
+[data-theme="light"] body { color: var(--text); background: #f7f5f0; }
+[data-theme="light"] .authors { --tone: var(--amber); }
+[data-theme="light"] .albums { --tone: var(--violet); }
+[data-theme="light"] .coder { --tone: var(--blue); }
+[data-theme="light"] nav { color: #53545d; }
+[data-theme="light"] nav .coder { border-color: var(--line); }
+[data-theme="light"] footer { background: #efebe4; color: var(--soft); }
+[data-theme="light"] :is(.record-panel, .tile, .empty, .person, .profile-albums article, .profile-pictures a, .pin, .editor, .book-info[open]) {
+    box-shadow: var(--shadow);
+}
+[data-theme="light"] .button { background-color: var(--link); color: white; }
+[data-theme="light"] .button:hover { filter: brightness(.94); }
+[data-theme="light"] :is(.notice, .record-panel a, .play-link, .empty a, .gift-drop span) { color: var(--link); }
+[data-theme="light"] :is(.record-panel small, .record-info p, .work-hint, .player #playback-status, .shelf summary) { color: var(--soft); }
+[data-theme="light"] .record-panel :is(input, select, textarea) { background-color: white; border-color: #c6c2ba; }
+[data-theme="light"] .record-panel .gift-drop { background: #f1f8f3; border-color: #92bcb0; }
+[data-theme="light"] .gift-drop:is(:hover, :focus-within, .dragging) { background: #e2f5ee; border-color: var(--accent); }
+[data-theme="light"] :is(.field-validation-error, .validation-summary-errors, .record-panel .danger, .person .danger, .book-info .danger, .pin-error) { color: var(--error); }
+[data-theme="light"] .button.remove { background-color: var(--error); color: white; }
+[data-theme="light"] .record-panel .input-validation-error { border-color: var(--error); }
+
+/* Главная */
+[data-theme="light"] .lead { color: #51555e; }
+[data-theme="light"] .quick .gift { background: var(--panel); color: var(--text); border-color: var(--line); box-shadow: var(--shadow); }
+[data-theme="light"] .quick .gift:hover { border-color: var(--accent); }
+[data-theme="light"] .terminal { box-shadow: 0 12px 26px #49372124; border-color: #ccc4b8; }
+[data-theme="light"] .terminal:not(:has([data-ink])) { background: var(--panel); }
+[data-theme="light"] .terminal pre:not([data-ink]) { color: #39414d; }
+[data-theme="light"] .terminal figcaption { background: #f0ece4; color: var(--soft); }
+[data-theme="light"] .deck.tilt .sheet[data-slot="0"] .terminal { box-shadow: var(--dx) var(--dy) 32px #49372135; }
+[data-theme="light"] .deck-controls .pause { border-color: #cdc7bd; }
+[data-theme="light"] .dot:not([aria-pressed="true"])::before { background: #b4b1ac; }
+[data-theme="light"] .signature { color: var(--soft); }
+[data-theme="light"] .avatar { box-shadow: 0 0 0 3px var(--panel), 0 5px 12px #5039151f; }
+[data-theme="light"] .avatar.extra { background: #f9e8c5; color: #80500f; }
+[data-theme="light"] .mosaic > div:not(:has(pre)) { background: #dff3ea; border-color: #acd8cb; }
+[data-theme="light"] .book { box-shadow: 0 7px 13px #37266030, inset 0 -4px 0 #b8a1ff50; }
+
+/* Авторы и библиотека */
+[data-theme="light"] :is(.people .button, .bio .button, .portrait-picker + .record-actions .button) { background-color: #f2c577; color: #472d07; }
+[data-theme="light"] :is(.person .avatar, .bio .avatar, .portrait-letter) { background: linear-gradient(140deg, #fff4d9, #f3d9ac); color: #875918; }
+[data-theme="light"] :is(.all-people, .person .to-profile, .author-work .record-bar > a, .byline, .album-heading a) { color: #895712; }
+[data-theme="light"] .author-work h2 small { background: #eee9df; color: var(--soft); }
+[data-theme="light"] .work-hint { border-color: #c9c0b4; }
+[data-theme="light"] .profile-albums h3 { color: var(--violet); }
+[data-theme="light"] .portrait-options label:has(:checked) { background: #fff1d2; }
+[data-theme="light"] .pin:is(:hover,:focus-within) { border-color: var(--accent); box-shadow: 0 8px 18px #3a452515; }
+[data-theme="light"] :is(.pin-actions a, .picture-viewer button) { background: white; border-color: var(--line); }
+[data-theme="light"] .pin-actions .remove { color: var(--error); }
+[data-theme="light"] :is(.pin-actions a, .picture-viewer button):hover { border-color: currentColor; }
+
+/* Обложки и просмотр. Листы остаются графитовыми. */
+[data-theme="light"] :is(.shelf, .player) { --lavender: var(--violet); }
+[data-theme="light"] :is(.shelf .button, #finish) { background: #7354b5; color: white; }
+[data-theme="light"] :is(.shelf summary:hover, .book-info a:hover) { color: var(--text); }
+[data-theme="light"] .volume { --cloth: #705993; }
+[data-theme="light"] .binding-1 { --cloth: #496988; }
+[data-theme="light"] .binding-2 { --cloth: #89506a; }
+[data-theme="light"] .binding-3 { --cloth: #585386; }
+[data-theme="light"] .blank-print { color: #ceb9ff; }
+[data-theme="light"] .hardback { box-shadow: 6px 15px 20px #4937212b; }
+[data-theme="light"] .book-stage:is(:hover,:focus-visible) .hardback { box-shadow: 6px 23px 24px #49372135; }
+[data-theme="light"] :is(.book-actions a, .toolbar button, #viewer button) { border-color: #d2cbc1; }
+[data-theme="light"] .book-actions .watch { color: #62439d; border-color: #cdbce8; background: #f1ebfd; }
+[data-theme="light"] .toolbar button:enabled:hover, [data-theme="light"] .book-actions a:hover { border-color: var(--violet); }
+[data-theme="light"] .scrapbook { box-shadow: 0 2px #a29c99, 0 4px #333140, 0 6px #89827e, 0 9px #433956, 0 16px 30px #49372133; }
+
+/* Кодировщик */
+[data-theme="light"] .codec .source strong { color: var(--text); }
+[data-theme="light"] .codec button:not(.convert) { border-color: #cfc9bd; color: var(--soft); }
+[data-theme="light"] .editor textarea { background: #fff; border-color: #ccc7bf; color: #225d97; caret-color: var(--text); }
+[data-theme="light"] .editor textarea::placeholder { color: var(--muted); }
+[data-theme="light"] .art-editor textarea, [data-theme="light"] .codec:has(.result) .codec-status { color: var(--link); }
+[data-theme="light"] .editor textarea.input-validation-error { border-color: var(--error); }
+[data-theme="light"] .editor .convert { background: #296baa; }
+[data-theme="light"] .sample i { color: #9c610d; }
+[data-theme="light"] .codec :is(.source, p, small, .reset) { color: var(--soft); }
+[data-theme="light"] .codec button:not(.convert):enabled:hover { color: var(--tone); border-color: var(--tone); }
+[data-theme="light"] .person .record-actions { color: var(--soft); }
+[data-theme="light"] .player .album-heading a { color: #895712; }
+[data-theme="light"] .deck-controls .pause:is(:hover, :focus-visible) { border-color: var(--accent); }

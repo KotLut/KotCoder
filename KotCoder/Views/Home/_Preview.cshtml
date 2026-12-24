@@ -1,3 +1,3 @@
 @model KotCoder.Models.Picture
 @using KotCoder.Services
-<pre role="img" aria-label="@Model.Title" style="color: @Model.Color"><code>@(RleCodec.Decode(Model.EncodedData) ?? "<?>")</code></pre>
+<pre data-ink="@Model.Color" role="img" aria-label="@Model.Title" style="color: @Model.Color"><code>@(RleCodec.Decode(Model.EncodedData) ?? "<?>")</code></pre>

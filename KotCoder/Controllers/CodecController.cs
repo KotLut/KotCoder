@@ -39,6 +39,7 @@ namespace KotCoder.Controllers
                     return NotFound();
                 }
 
+                ViewData["PictureTitle"] = picture.Title;
                 form.Data = RleDisplay.Format(picture.EncodedData);
                 RestoreArt(form, picture.EncodedData);
             }
@@ -50,8 +51,10 @@ namespace KotCoder.Controllers
         /// <param name="form">Рисунок из формы.</param>
         /// <returns>Страница с результатом или сообщением об ошибке.</returns>
         [HttpPost]
-        public IActionResult Encode([Bind(nameof(CodecViewModel.Art))] CodecViewModel form)
+        public IActionResult Encode(CodecViewModel form)
         {
+            // Поле результата заменяем только при успешном преобразовании.
+            ModelState.Remove(nameof(form.Data));
             if (string.IsNullOrEmpty(form.Art) || form.Art.Contains('\0'))
             {
                 ModelState.AddModelError(nameof(form.Art), "Введите рисунок без нулевых символов.");
@@ -59,7 +62,7 @@ namespace KotCoder.Controllers
             else if (ModelState.IsValid)
             {
                 form.Data = RleDisplay.Format(RleCodec.Encode(form.Art));
-                ViewData["Status"] = "Рисунок закодирован.";
+                ViewData["Result"] = nameof(form.Data);
             }
 
             return View("Index", form);
@@ -69,8 +72,9 @@ namespace KotCoder.Controllers
         /// <param name="form">Отображаемый код.</param>
         /// <returns>Страница с рисунком или объяснением ошибки.</returns>
         [HttpPost]
-        public IActionResult Decode([Bind(nameof(CodecViewModel.Data))] CodecViewModel form)
+        public IActionResult Decode(CodecViewModel form)
         {
+            ModelState.Remove(nameof(form.Art));
             if (string.IsNullOrEmpty(form.Data) || form.Data.Contains('\0'))
             {
                 ModelState.AddModelError(nameof(form.Data), "Введите код RLE без нулевых символов.");
@@ -87,7 +91,7 @@ namespace KotCoder.Controllers
                     RestoreArt(form, data);
                     if (ModelState.IsValid)
                     {
-                        ViewData["Status"] = "Рисунок восстановлен.";
+                        ViewData["Result"] = nameof(form.Art);
                     }
                 }
             }
@@ -101,11 +105,14 @@ namespace KotCoder.Controllers
         private void RestoreArt(CodecViewModel form, string data)
         {
             string? error = null;
-            form.Art = RleCodec.Decode(data, out error);
+            string? art = RleCodec.Decode(data, out error);
             if (error != null)
             {
                 ModelState.AddModelError(nameof(form.Data), error);
+                return;
             }
+
+            form.Art = art;
         }
     }
 }

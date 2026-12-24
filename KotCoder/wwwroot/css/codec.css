@@ -1,0 +1,79 @@
+main:has(.codec) { padding-block: clamp(26px, 5vh, 60px); }
+.codec a, .codec code, .codec summary { color: var(--tone); }
+.codec .reset, .codec .source, .codec-status, .codec small, .codec p { color: var(--muted); }
+.codec a:hover, .codec summary:hover { text-decoration: underline; }
+.codec .source { margin: 12px 0 24px; overflow-wrap: anywhere; }
+.codec .source strong { color: #f0f5fb; }
+.codec-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.editor {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(16px, 2vw, 24px);
+    min-width: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    --ink: var(--tone);
+}
+.art-editor { --ink: var(--accent); }
+.editor.result, .editor:focus-within { border-color: var(--ink); }
+.editor.result { box-shadow: 0 0 22px color-mix(in srgb, var(--ink) 10%, transparent); }
+.editor-head, .editor label, .convert, .rle-example, .sample { display: flex; align-items: center; gap: 10px; }
+.editor-head { justify-content: space-between; flex-wrap: wrap; }
+.editor label { font-size: 20px; font-weight: 600; }
+.editor svg { width: 22px; height: 22px; color: var(--ink); }
+.codec button:not(.convert) {
+    font: 14px "Segoe UI", sans-serif;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid #405065;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+.codec button:not(.convert):enabled:hover { color: var(--tone); border-color: var(--tone); }
+.codec button:disabled { opacity: .48; cursor: default; }
+.codec :is(button, summary):focus-visible { outline: 2px solid var(--tone); outline-offset: 3px; }
+.editor textarea {
+    width: 100%;
+    margin: 16px 0 10px;
+    min-height: 150px;
+    height: clamp(184px, 31vh, 380px);
+    padding: 16px;
+    font: 17px/1.22 var(--mono);
+    font-variant-ligatures: none;
+    color: var(--ink);
+    caret-color: white;
+    background: #0b111a;
+    border: 1px solid #344051;
+    border-radius: 9px;
+    tab-size: 4;
+    resize: vertical;
+    white-space: pre;
+    overflow: auto;
+}
+.editor textarea::placeholder { color: #8d9aac; font-size: 15px; }
+.editor textarea:focus { outline: 1px solid var(--ink); border-color: var(--ink); }
+.editor textarea.input-validation-error { border-color: #ff9aab; }
+.editor .field-validation-error { margin-bottom: 8px; overflow-wrap: anywhere; }
+.editor small { margin-bottom: 18px; font-size: 14px; }
+.editor .convert { margin-top: auto; justify-content: center; background: var(--tone); }
+.editor .convert span { font: bold 22px/1 var(--mono); }
+.codec-status { font-size: 14px; text-align: center; margin: 12px 0 24px; min-height: 21px; }
+.codec:has(.result) .codec-status { color: var(--accent); }
+.rle-example { border-top: 1px solid var(--line); padding-block: 18px; flex-wrap: wrap; gap: 14px 26px; }
+.rle-example h2 { font-size: 18px; margin: 0 0 4px; }
+.rle-example p, .codec details { font-size: 15px; }
+.sample { margin-left: auto; font-size: 20px; }
+.sample code { font: bold 20px var(--mono); background: var(--panel); padding: 8px 12px; border-radius: 8px; }
+.sample b { color: var(--accent); }
+.sample i { color: #f2c577; font-style: normal; }
+.codec summary { cursor: pointer; width: fit-content; }
+.codec details p { margin-top: 8px; }
+@media (max-width: 800px) {
+    .codec-fields { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .editor .convert span { transform: rotate(90deg); }
+    .sample { margin-left: 0; }
+    .editor label { font-size: 17px; }
+    .editor textarea { height: 180px; }
+}
