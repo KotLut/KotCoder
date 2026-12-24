@@ -1,0 +1,34 @@
+@model IReadOnlyList<KotCoder.Models.Author>
+@{
+    ViewData["Title"] = "Авторы";
+}
+<section>
+    <div class="record-bar">
+        <h1>Авторы</h1>
+        <a class="button" asp-action="Create">+ Добавить автора</a>
+    </div>
+    @if (TempData["Message"] is string message)
+    {
+        <p class="notice" role="status">@message</p>
+    }
+    @if (Model.Count == 0)
+    {
+        <div class="empty">
+            <h2>Здесь пока нет авторов</h2>
+            <p>Добавьте имя или псевдоним. Описание можно заполнить позже.</p>
+        </div>
+    }
+    @foreach (KotCoder.Models.Author author in Model)
+    {
+        <article class="record-bar record-panel">
+            <div class="record-info">
+                <h2>@author.Name <small>#@author.Id</small></h2>
+                <p>@author.Description</p>
+            </div>
+            <div class="record-actions">
+                <a asp-action="Edit" asp-route-id="@author.Id">Изменить</a>
+                <a class="danger" asp-action="Delete" asp-route-id="@author.Id">Удалить</a>
+            </div>
+        </article>
+    }
+</section>

@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Главная";
+}
+<section class="hero">
+    <div>
+        <p class="prompt">~/kotcoder <b>&gt;</b></p>
+        <h1>KotCoder<span>_</span></h1>
+        <p class="lead">Создавай, кодируй и дари ASCII-альбомы</p>
+    </div>
+    <figure>
+        <figcaption><i></i><i></i><i></i>kot.txt</figcaption>
+        <pre role="img" aria-label="ASCII-кот за ноутбуком">
+      /\_____/\
+     /  o   o  \     <em>мяу!</em>
+    ( ==  ^  == )
+     /|---------|     _
+    / |  <em>&gt;_</em>     |    / )
+   (  |         |___/ /
+    \_|_________|____/</pre>
+    </figure>
+</section>
+<section aria-label="Разделы" class="cards">
+    <a class="card" asp-controller="Albums" asp-action="Index">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="6" width="16" height="15" rx="2"/><path d="M2 17V5a2 2 0 0 1 2-2h13M9 10h8"/></svg>
+        <h2>Альбомы</h2>
+        <p>Подборки рисунков с подписями и порядком показа.</p>
+    </a>
+    <a class="card" asp-controller="Pictures" asp-action="Index">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 18 5-5 3 3 5-6 6 7"/></svg>
+        <h2>Библиотека</h2>
+        <p>Коллекция ASCII-рисунков для всех альбомов.</p>
+    </a>
+    <a class="card" asp-controller="Authors" asp-action="Index">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
+        <h2>Авторы</h2>
+        <p>Имена и описания создателей альбомов.</p>
+    </a>
+</section>

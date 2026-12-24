@@ -1,0 +1,24 @@
+@model KotCoder.Models.Author
+@{
+    ViewData["Title"] = "Удаление автора";
+}
+<section class="record-form">
+    <h1>Удаление автора</h1>
+    <div class="record-panel record-info">
+        <h2>@Model.Name <small>#@Model.Id</small></h2>
+        <p>@Model.Description</p>
+        <div asp-validation-summary="ModelOnly" role="alert"></div>
+        @if (ViewData.ModelState.IsValid)
+        {
+            <p>Удалить автора? Восстановить запись не получится.</p>
+            <form method="post" asp-action="Delete" asp-route-id="@Model.Id" class="record-actions">
+                <button class="button remove" type="submit">Удалить автора</button>
+                <a asp-action="Index">Отмена</a>
+            </form>
+        }
+        else
+        {
+            <a asp-action="Index">← К авторам</a>
+        }
+    </div>
+</section>

@@ -1,0 +1,31 @@
+@model IReadOnlyList<KotCoder.Models.Album>
+@{
+    ViewData["Title"] = "Альбомы";
+}
+<section>
+    <div class="record-bar">
+        <h1>Альбомы</h1>
+        <a class="button" asp-action="Create">+ Создать альбом</a>
+    </div>
+    @if (TempData["Message"] is string message)
+    {
+        <p class="notice" role="status">@message</p>
+    }
+    @if (Model.Count == 0)
+    {
+        <div class="empty">
+            <h2>Здесь пока нет альбомов</h2>
+            <p>Создайте первый альбом и выберите его автора.</p>
+        </div>
+    }
+    @foreach (KotCoder.Models.Album album in Model)
+    {
+        <article class="record-bar record-panel">
+            <partial name="_AlbumInfo" model="album" />
+            <div class="record-actions">
+                <a asp-action="Edit" asp-route-id="@album.Id">Изменить</a>
+                <a class="danger" asp-action="Delete" asp-route-id="@album.Id">Удалить</a>
+            </div>
+        </article>
+    }
+</section>

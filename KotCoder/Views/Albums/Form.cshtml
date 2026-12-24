@@ -1,0 +1,43 @@
+@model KotCoder.ViewModels.AlbumFormViewModel
+@{
+    bool editing = string.Equals(ViewContext.RouteData.Values["action"]?.ToString(), "Edit", StringComparison.OrdinalIgnoreCase);
+    ViewData["Title"] = editing ? "Изменить альбом" : "Новый альбом";
+}
+<section class="record-form">
+    <h1>@ViewData["Title"]</h1>
+    @if (Model.Authors.Count == 0 && ViewData.ModelState.IsValid)
+    {
+        <div class="record-panel">
+            <p>Для альбома нужен автор. Сначала добавьте его в разделе «Авторы».</p>
+            <div class="record-actions">
+                <a asp-controller="Authors" asp-action="Create">Добавить автора</a>
+                <a asp-action="Index">К альбомам</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <form class="record-panel" method="post" asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@(ViewContext.RouteData.Values["id"])">
+            <div asp-validation-summary="ModelOnly" role="alert"></div>
+            <label asp-for="Title"></label>
+            <input asp-for="Title" required maxlength="150" aria-describedby="title-error" />
+            <span asp-validation-for="Title" id="title-error"></span>
+            <label asp-for="AuthorId"></label>
+            <select asp-for="AuthorId" asp-items="Model.Authors" required aria-describedby="author-error">
+                <option value="">Выберите автора</option>
+            </select>
+            <span asp-validation-for="AuthorId" id="author-error"></span>
+            @if (Model.Authors.Count == 0)
+            {
+                <p><a asp-controller="Authors" asp-action="Create" target="_blank" rel="noopener">Добавить автора в новой вкладке</a>. Затем повторно отправьте форму, чтобы обновить список.</p>
+            }
+            <label asp-for="Description"></label> <small>необязательно · до 2000 символов</small>
+            <textarea asp-for="Description" rows="5" maxlength="2000" aria-describedby="description-error"></textarea>
+            <span asp-validation-for="Description" id="description-error"></span>
+            <div class="record-actions">
+                <button class="button" type="submit" formnovalidate="@(Model.Authors.Count == 0)">@(Model.Authors.Count == 0 ? "Обновить список" : editing ? "Сохранить" : "Создать альбом")</button>
+                <a asp-action="Index">Отмена</a>
+            </div>
+        </form>
+    }
+</section>

@@ -1,0 +1,21 @@
+@model KotCoder.ViewModels.AuthorFormViewModel
+@{
+    bool editing = string.Equals(ViewContext.RouteData.Values["action"]?.ToString(), "Edit", StringComparison.OrdinalIgnoreCase);
+    ViewData["Title"] = editing ? "Изменить автора" : "Новый автор";
+}
+<section class="record-form">
+    <h1>@ViewData["Title"]</h1>
+    <form class="record-panel" method="post" asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@(ViewContext.RouteData.Values["id"])">
+        <div asp-validation-summary="ModelOnly" role="alert"></div>
+        <label asp-for="Name"></label>
+        <input asp-for="Name" required maxlength="100" aria-describedby="name-error" />
+        <span asp-validation-for="Name" id="name-error"></span>
+        <label asp-for="Description"></label> <small>необязательно · до 1000 символов</small>
+        <textarea asp-for="Description" rows="5" maxlength="1000" aria-describedby="description-error"></textarea>
+        <span asp-validation-for="Description" id="description-error"></span>
+        <div class="record-actions">
+            <button class="button" type="submit">@(editing ? "Сохранить" : "Добавить автора")</button>
+            <a asp-action="Index">Отмена</a>
+        </div>
+    </form>
+</section>

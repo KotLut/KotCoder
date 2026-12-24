@@ -1,0 +1,32 @@
+@{
+    string? current = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] — KotCoder</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <div class="wrap bar">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <span aria-hidden="true">^._.^</span>
+                KotCoder
+            </a>
+            <nav aria-label="Основная навигация">
+                <a asp-controller="Home" asp-action="Index" aria-current="@(current == "Home" ? "page" : null)">Главная</a>
+                <a asp-controller="Albums" asp-action="Index" aria-current="@(current == "Albums" ? "page" : null)">Альбомы</a>
+                <a asp-controller="Pictures" asp-action="Index" aria-current="@(current == "Pictures" ? "page" : null)">Библиотека</a>
+                <a asp-controller="Authors" asp-action="Index" aria-current="@(current == "Authors" ? "page" : null)">Авторы</a>
+            </nav>
+        </div>
+    </header>
+    <main class="wrap">
+        @RenderBody()
+    </main>
+    <footer class="wrap"><span>KotCoder</span>Шифратор повышенной пушистости</footer>
+</body>
+</html>
