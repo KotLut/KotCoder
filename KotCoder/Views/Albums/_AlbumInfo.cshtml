@@ -1,7 +1,7 @@
 @model KotCoder.Models.Album
 <div class="record-info">
     <h2>@Model.Title <small>#@Model.Id</small></h2>
-    <small>@Model.AuthorName (#@Model.AuthorId) · @Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</small>
+    <small><a asp-controller="Authors" asp-action="Profile" asp-route-id="@Model.AuthorId">@Model.AuthorName (#@Model.AuthorId)</a> · @Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</small>
     @if (!string.IsNullOrEmpty(Model.Description))
     {
         <p>@Model.Description</p>

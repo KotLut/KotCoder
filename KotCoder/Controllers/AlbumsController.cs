@@ -31,11 +31,12 @@ namespace KotCoder.Controllers
         }
 
         /// <summary>Открывает пустую форму альбома.</summary>
+        /// <param name="authorId">Автор, со страницы которого открыта форма.</param>
         /// <returns>Форма с доступными авторами.</returns>
         [HttpGet]
-        public IActionResult Create()
+        public IActionResult Create([FromQuery] long? authorId)
         {
-            return ShowForm(new AlbumFormViewModel());
+            return ShowForm(new AlbumFormViewModel { AuthorId = authorId });
         }
 
         /// <summary>Добавляет альбом выбранному автору.</summary>

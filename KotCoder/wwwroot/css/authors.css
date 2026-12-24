@@ -1,0 +1,91 @@
+:root { --amber: #f2c577; }
+.people .button, .bio .button, .portrait-picker + .record-actions .button { background: var(--amber); }
+.people-grid, .profile-albums, .profile-pictures, .portrait-options {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+}
+.people-grid { margin-top: 32px; }
+.person, .profile-albums article, .profile-pictures a {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    transition: border-color .2s;
+    min-width: 0;
+    overflow: hidden;
+}
+.person { display: flex; flex-direction: column; }
+.person:is(:hover, :focus-within) { border-color: var(--amber); }
+.person-link { display: flex; gap: 18px; align-items: center; padding: 22px; flex: 1; }
+.person-link:focus-visible, .profile-pictures a:focus-visible { outline-offset: -3px; }
+.person h2 { font-size: 20px; }
+.person small, .bio small { font: 14px var(--mono); color: var(--muted); }
+.person p, .profile-albums p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.person .record-actions { padding: 14px 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); gap: 14px; }
+.person .to-profile { color: var(--amber); margin-right: auto; }
+.person .danger:hover { color: #ff9aab; }
+.record-actions a:hover, .author-work a:not(.profile-pictures a):hover, .all-people:hover { text-decoration: underline; }
+.avatar, .portrait-letter {
+    flex: none;
+    width: 84px;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid #f2c57799;
+    background: radial-gradient(circle at 35% 20%, #5b442a, #231d1b);
+    font: bold 32px var(--mono);
+    color: var(--amber);
+    overflow: hidden;
+}
+.portrait {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+}
+.portrait pre { position: absolute; width: max-content; font: 16px/1.18 var(--mono); tab-size: 4; }
+.portrait code { font: inherit; }
+.all-people, .author-work .record-bar > a { color: var(--amber); }
+.author-profile { display: grid; grid-template-columns: 26% 1fr; gap: 6%; margin-top: 32px; }
+.bio, .author-work { min-width: 0; overflow-wrap: anywhere; }
+.bio .avatar { width: min(100%, 256px); font-size: 80px; box-shadow: 0 0 0 6px #f2c5770c; }
+.bio h1 { font-size: 32px; margin: 24px 0 6px; }
+.bio p, .profile-albums p { white-space: pre-wrap; color: var(--muted); margin: 16px 0; }
+.bio .button { display: block; text-align: center; }
+.author-work h2 { margin: 0; }
+.author-work h2 small { display: inline-block; vertical-align: middle; font: 14px var(--mono); color: var(--muted); background: #232e3d; border-radius: 20px; padding: 3px 9px; }
+.author-work section + section { margin-top: 38px; }
+.profile-albums, .profile-pictures, .work-hint { margin-top: 18px; }
+.work-hint { color: var(--muted); border: 1px dashed #354251; border-radius: 12px; padding: 24px; }
+.profile-albums article { display: flex; flex-direction: column; padding: 20px; }
+.profile-albums h3 { margin: 0; color: #b8a1ff; }
+.profile-albums .record-bar { margin-top: auto; gap: 12px; color: #b8a1ff; font-size: 14px; }
+.profile-albums small { color: var(--muted); font: 13px var(--mono); margin-right: auto; }
+.profile-albums article:is(:hover,:focus-within) { border-color: #b8a1ff; }
+.profile-pictures { grid-template-columns: repeat(auto-fill, minmax(min(100%, 158px), 1fr)); }
+.profile-pictures a:is(:hover,:focus-visible) { border-color: var(--accent); }
+.profile-pictures .portrait { height: auto; aspect-ratio: 1.3; }
+.profile-pictures span, .portrait-options small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.profile-pictures span { padding: 10px 14px; }
+.portrait-picker { min-width: 0; border: 0; padding: 0; margin: 20px 0 0; }
+.portrait-picker legend { padding: 0; font-weight: 600; }
+.portrait-options { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); position: relative; gap: 10px; margin: 10px 0; max-height: 286px; overflow: auto; }
+.portrait-options label { position: relative; cursor: pointer; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 12px; text-align: center; }
+.portrait-options label:has(:checked), .portrait-options label:hover { background: #f2c57712; border-color: var(--amber); }
+.portrait-options label:focus-within { outline: 2px solid var(--accent); outline-offset: -3px; }
+.portrait-options input[type="radio"] { position: absolute; width: 16px; height: 16px; right: 6px; top: 6px; margin: 0; accent-color: var(--amber); z-index: 1; cursor: pointer; }
+.portrait-options .portrait, .portrait-options .portrait-letter { width: 78px; height: 78px; border-radius: 50%; margin: 6px auto 10px; display: grid; }
+.portrait-options label:has(:checked) small { color: var(--amber); }
+@media (max-width: 760px) {
+    .author-profile { grid-template-columns: 1fr; gap: 32px; }
+    .bio { text-align: center; }
+    .bio .avatar { width: 170px; margin: auto; }
+    .bio .button { display: inline-block; }
+    .person-link { padding: 16px; gap: 12px; }
+    .person .record-actions { padding: 12px; gap: 10px; flex-wrap: wrap; }
+}

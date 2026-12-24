@@ -2,7 +2,7 @@
 @{
     ViewData["Title"] = "Авторы";
 }
-<section>
+<section class="people">
     <div class="record-bar">
         <h1>Авторы</h1>
         <a class="button" asp-action="Create">+ Добавить автора</a>
@@ -18,17 +18,23 @@
             <p>Добавьте имя или псевдоним. Описание можно заполнить позже.</p>
         </div>
     }
+    <div class="people-grid">
     @foreach (KotCoder.Models.Author author in Model)
     {
-        <article class="record-bar record-panel">
-            <div class="record-info">
+        <article class="person">
+            <a class="person-link" asp-action="Profile" asp-route-id="@author.Id">
+                <partial name="_AuthorAvatar" model="author" />
+                <div class="record-info">
                 <h2>@author.Name <small>#@author.Id</small></h2>
-                <p>@author.Description</p>
-            </div>
+                    <p>@author.Description</p>
+                </div>
+            </a>
             <div class="record-actions">
+                <a class="to-profile" asp-action="Profile" asp-route-id="@author.Id">Профиль →</a>
                 <a asp-action="Edit" asp-route-id="@author.Id">Изменить</a>
                 <a class="danger" asp-action="Delete" asp-route-id="@author.Id">Удалить</a>
             </div>
         </article>
     }
+    </div>
 </section>

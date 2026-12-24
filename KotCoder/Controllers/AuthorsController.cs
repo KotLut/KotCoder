@@ -1,5 +1,7 @@
 using KotCoder.Data.Repositories;
 using KotCoder.Models;
+using KotCoder.Services;
+using Microsoft.Data.Sqlite;
 using KotCoder.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,12 +12,18 @@ namespace KotCoder.Controllers
     public class AuthorsController : Controller
     {
         private readonly AuthorRepository _authors;
+        private readonly PictureRepository _pictures;
+        private readonly AlbumRepository _albums;
 
         /// <summary>Подключает хранилище авторов.</summary>
         /// <param name="authors">Репозиторий авторов.</param>
-        public AuthorsController(AuthorRepository authors)
+        /// <param name="pictures">Библиотека рисунков.</param>
+        /// <param name="albums">Хранилище альбомов.</param>
+        public AuthorsController(AuthorRepository authors, PictureRepository pictures, AlbumRepository albums)
         {
             _authors = authors;
+            _pictures = pictures;
+            _albums = albums;
         }
 
         /// <summary>Показывает всех авторов.</summary>
@@ -29,12 +37,27 @@ namespace KotCoder.Controllers
             return View(authors);
         }
 
+        /// <summary>Показывает профиль автора, альбомы и рисунки без повторов.</summary>
+        /// <param name="id">Ключ автора.</param>
+        /// <returns>Профиль или ответ 404.</returns>
+        [HttpGet]
+        public IActionResult Profile([FromRoute] long id)
+        {
+            Author? author = _authors.Find(id);
+            if (author == null)
+            {
+                return NotFound();
+            }
+
+            return View(new AuthorProfileViewModel(author, _albums.GetAll(id), _pictures.GetAll(id)));
+        }
+
         /// <summary>Открывает пустую форму автора.</summary>
         /// <returns>Форма добавления.</returns>
         [HttpGet]
         public IActionResult Create()
         {
-            return View("Form", new AuthorFormViewModel());
+            return ShowForm(new AuthorFormViewModel());
         }
 
         /// <summary>Проверяет данные и добавляет автора.</summary>
@@ -43,14 +66,7 @@ namespace KotCoder.Controllers
         [HttpPost]
         public IActionResult Create(AuthorFormViewModel form)
         {
-            if (!ModelState.IsValid || form.Name == null)
-            {
-                return View("Form", form);
-            }
-
-            _authors.Create(form.Name, form.Description);
-            TempData["Message"] = "Автор добавлен.";
-            return RedirectToAction(nameof(Index));
+            return Save(null, form);
         }
 
         /// <summary>Заполняет форму текущими данными автора.</summary>
@@ -68,7 +84,8 @@ namespace KotCoder.Controllers
             AuthorFormViewModel form = new AuthorFormViewModel();
             form.Name = author.Name;
             form.Description = author.Description;
-            return View("Form", form);
+            form.AvatarPictureId = author.Avatar?.Id;
+            return ShowForm(form);
         }
 
         /// <summary>Сохраняет изменения автора после проверки формы.</summary>
@@ -83,18 +100,60 @@ namespace KotCoder.Controllers
                 return NotFound();
             }
 
+            return Save(id, form);
+        }
+
+        /// <summary>Загружает библиотеку для выбора аватара.</summary>
+        /// <param name="form">Данные формы.</param>
+        /// <returns>Заполненная форма.</returns>
+        private IActionResult ShowForm(AuthorFormViewModel form)
+        {
+            form.Pictures = _pictures.GetAll();
+            return View("Form", form);
+        }
+
+        /// <summary>Проверяет выбранный рисунок и сохраняет автора.</summary>
+        /// <param name="id">Ключ автора или null для новой записи.</param>
+        /// <param name="form">Данные формы.</param>
+        /// <returns>Переход после сохранения, форма с ошибками или ответ 404.</returns>
+        private IActionResult Save(long? id, AuthorFormViewModel form)
+        {
+            if (form.AvatarPictureId is long pictureId)
+            {
+                Picture? picture = _pictures.Find(pictureId);
+                if (picture == null || RleCodec.Decode(picture.EncodedData) == null)
+                {
+                    ModelState.AddModelError(nameof(form.AvatarPictureId), "Выберите доступный рисунок.");
+                }
+            }
+
             if (!ModelState.IsValid || form.Name == null)
             {
-                return View("Form", form);
+                return ShowForm(form);
             }
 
-            if (!_authors.Update(id, form.Name, form.Description))
+            try
             {
-                return NotFound();
-            }
+                if (id == null)
+                {
+                    _authors.Create(form.Name, form.Description, form.AvatarPictureId);
+                    TempData["Message"] = "Автор добавлен.";
+                    return RedirectToAction(nameof(Index));
+                }
 
-            TempData["Message"] = "Изменения сохранены.";
-            return RedirectToAction(nameof(Index));
+                if (!_authors.Update(id.Value, form.Name, form.Description, form.AvatarPictureId))
+                {
+                    return NotFound();
+                }
+
+                TempData["Message"] = "Изменения сохранены.";
+                return RedirectToAction(nameof(Profile), new { id });
+            }
+            catch (SqliteException exception) when (exception.SqliteExtendedErrorCode == 787)
+            {
+                ModelState.AddModelError(nameof(form.AvatarPictureId), "Рисунок удалён. Выберите другой.");
+                return ShowForm(form);
+            }
         }
 
         /// <summary>Запрашивает подтверждение удаления.</summary>

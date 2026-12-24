@@ -27,6 +27,17 @@ namespace KotCoder.Data
             command.Transaction = transaction;
             command.CommandText = reader.ReadToEnd();
             command.ExecuteNonQuery();
+            // CREATE TABLE IF NOT EXISTS не меняет структуру уже созданных таблиц.
+            command.CommandText = "SELECT COUNT(*) FROM pragma_table_info('Authors') WHERE name = 'AvatarPictureId';";
+            if (Convert.ToInt64(command.ExecuteScalar()) == 0)
+            {
+                command.CommandText = "ALTER TABLE Authors ADD COLUMN AvatarPictureId INTEGER " +
+                    "REFERENCES Pictures(Id) ON DELETE SET NULL;";
+                command.ExecuteNonQuery();
+            }
+
+            command.CommandText = "CREATE INDEX IF NOT EXISTS IX_Authors_AvatarPictureId ON Authors(AvatarPictureId);";
+            command.ExecuteNonQuery();
             transaction.Commit();
         }
     }

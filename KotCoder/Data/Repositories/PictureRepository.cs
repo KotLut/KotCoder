@@ -16,13 +16,22 @@ namespace KotCoder.Data.Repositories
         }
 
         /// <summary>Получает рисунки библиотеки.</summary>
+        /// <param name="authorId">Для профиля — только рисунки из альбомов этого автора.</param>
         /// <returns>Рисунки от новых к старым.</returns>
-        public List<Picture> GetAll()
+        public List<Picture> GetAll(long? authorId = null)
         {
             using SqliteConnection connection = _factory.CreateConnection();
             connection.Open();
             using SqliteCommand command = connection.CreateCommand();
-            command.CommandText = "SELECT Id, Title, EncodedData, Color FROM Pictures ORDER BY Id DESC;";
+            command.CommandText = "SELECT Id, Title, EncodedData, Color FROM Pictures ";
+            if (authorId.HasValue)
+            {
+                command.CommandText += "WHERE Id IN (SELECT ap.PictureId FROM AlbumPictures AS ap " +
+                    "JOIN Albums AS a ON a.Id = ap.AlbumId WHERE a.AuthorId = $authorId) ";
+                command.Parameters.AddWithValue("$authorId", authorId.Value);
+            }
+
+            command.CommandText += "ORDER BY Id DESC;";
             using SqliteDataReader reader = command.ExecuteReader();
             List<Picture> pictures = new List<Picture>();
             while (reader.Read())

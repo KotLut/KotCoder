@@ -13,6 +13,12 @@
     {
         <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
     }
+    @if (current == "Authors")
+    {
+        <link rel="stylesheet" href="~/css/authors.css" asp-append-version="true" />
+        <script src="~/js/authors.js" asp-append-version="true" defer></script>
+    }
+    @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
     <header>

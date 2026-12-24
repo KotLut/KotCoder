@@ -13,6 +13,29 @@
         <label asp-for="Description"></label> <small>необязательно · до 1000 символов</small>
         <textarea asp-for="Description" rows="5" maxlength="1000" aria-describedby="description-error"></textarea>
         <span asp-validation-for="Description" id="description-error"></span>
+        <fieldset class="portrait-picker">
+            <legend>Аватар из библиотеки</legend>
+            <div class="portrait-options">
+                <label>
+                    <input type="radio" asp-for="AvatarPictureId" id="avatar-default" value="" checked="@(Model.AvatarPictureId == null)" />
+                    <span class="portrait-letter" aria-hidden="true">А</span>
+                    <small>Буква имени</small>
+                </label>
+                @foreach (KotCoder.Models.Picture picture in Model.Pictures)
+                {
+                    <label title="@picture.Title">
+                        <input type="radio" asp-for="AvatarPictureId" id="avatar-@picture.Id" value="@picture.Id" />
+                        <partial name="_Portrait" model="picture" />
+                        <small>@picture.Title</small>
+                    </label>
+                }
+            </div>
+            <span asp-validation-for="AvatarPictureId"></span>
+            @if (Model.Pictures.Count == 0)
+            {
+                <small>Для выбора аватара добавьте рисунок в библиотеку.</small>
+            }
+        </fieldset>
         <div class="record-actions">
             <button class="button" type="submit">@(editing ? "Сохранить" : "Добавить автора")</button>
             <a asp-action="Index">Отмена</a>

@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using KotCoder.Models;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace KotCoder.ViewModels
 {
@@ -9,6 +11,14 @@ namespace KotCoder.ViewModels
     {
         private string? _name;
         private string? _description;
+
+        /// <summary>Рисунок для аватара, если автор его выбрал.</summary>
+        [Display(Name = "Аватар")]
+        public long? AvatarPictureId { get; set; }
+
+        /// <summary>Варианты для выбора из библиотеки.</summary>
+        [BindNever]
+        public IReadOnlyList<Picture> Pictures { get; set; } = Array.Empty<Picture>();
 
         /// <summary>Имя или псевдоним без пробелов по краям.</summary>
         [Display(Name = "Имя или псевдоним")]

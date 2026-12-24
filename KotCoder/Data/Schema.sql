@@ -1,7 +1,8 @@
 CREATE TABLE IF NOT EXISTS Authors (
     Id INTEGER PRIMARY KEY,
     Name TEXT NOT NULL CHECK (length(Name) BETWEEN 1 AND 100 AND trim(Name, char(9,10,13,32)) <> ''),
-    Description TEXT CHECK (length(Description) <= 1000)
+    Description TEXT CHECK (length(Description) <= 1000),
+    AvatarPictureId INTEGER REFERENCES Pictures(Id) ON DELETE SET NULL
 ) STRICT;
 
 CREATE TABLE IF NOT EXISTS Albums (

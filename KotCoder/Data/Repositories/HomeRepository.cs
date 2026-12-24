@@ -28,7 +28,7 @@ namespace KotCoder.Data.Repositories
             command.CommandText =
                 "SELECT (SELECT COUNT(*) FROM Authors), (SELECT COUNT(*) FROM Albums), " +
                 "(SELECT COUNT(*) FROM Pictures); " +
-                "SELECT Id, Name FROM Authors ORDER BY Id DESC LIMIT 3; " +
+                AuthorRepository.SelectAuthors + "ORDER BY a.Id DESC LIMIT 3; " +
                 "SELECT p.Id, p.Title, p.EncodedData, p.Color FROM Albums AS a " +
                 "LEFT JOIN Pictures AS p ON p.Id = (SELECT PictureId FROM AlbumPictures " +
                 "WHERE AlbumId = a.Id ORDER BY Position LIMIT 1) " +
@@ -45,7 +45,7 @@ namespace KotCoder.Data.Repositories
             reader.NextResult();
             while (reader.Read())
             {
-                authors.Add(new Author(reader.GetInt64(0), reader.GetString(1), null));
+                authors.Add(AuthorRepository.ReadAuthor(reader));
             }
 
             List<Picture?> covers = new List<Picture?>();

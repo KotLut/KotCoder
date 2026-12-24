@@ -1,0 +1,60 @@
+@model KotCoder.ViewModels.AuthorProfileViewModel
+@{
+    ViewData["Title"] = Model.Author.Name;
+}
+<a class="all-people" asp-action="Index">← Все авторы</a>
+@if (TempData["Message"] is string message)
+{
+    <p class="notice" role="status">@message</p>
+}
+<div class="author-profile">
+    <section class="bio">
+        <partial name="_AuthorAvatar" model="Model.Author" />
+        <h1>@Model.Author.Name</h1>
+        <small>Автор #@Model.Author.Id</small>
+        <p>@Model.Author.Description</p>
+        <a class="button" asp-action="Edit" asp-route-id="@Model.Author.Id">Изменить профиль</a>
+    </section>
+    <div class="author-work">
+        <section>
+            <div class="record-bar">
+                <h2>Альбомы <small>@Model.Albums.Count</small></h2>
+                <a asp-controller="Albums" asp-action="Create" asp-route-authorId="@Model.Author.Id">+ Создать альбом</a>
+            </div>
+            @if (Model.Albums.Count == 0)
+            {
+                <p class="work-hint">У автора пока нет альбомов.</p>
+            }
+            <div class="profile-albums">
+                @foreach (KotCoder.Models.Album album in Model.Albums)
+                {
+                    <article>
+                        <h3><a asp-controller="AlbumPictures" asp-action="Play" asp-route-id="@album.Id">@album.Title</a></h3>
+                        <p>@album.Description</p>
+                        <div class="record-bar">
+                            <small>@album.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy")</small>
+                            <a asp-controller="AlbumPictures" asp-action="Index" asp-route-id="@album.Id">Состав</a>
+                            <a asp-controller="AlbumPictures" asp-action="Play" asp-route-id="@album.Id">Смотреть →</a>
+                        </div>
+                    </article>
+                }
+            </div>
+        </section>
+        <section>
+            <h2>Рисунки в альбомах <small>@Model.Pictures.Count</small></h2>
+            @if (Model.Pictures.Count == 0)
+            {
+                <p class="work-hint">Рисунки появятся здесь после добавления в альбом.</p>
+            }
+            <div class="profile-pictures">
+                @foreach (KotCoder.Models.Picture picture in Model.Pictures)
+                {
+                    <a asp-controller="Codec" asp-action="Index" asp-route-id="@picture.Id" title="Открыть в кодировщике">
+                        <partial name="_Portrait" model="picture" />
+                        <span>@picture.Title</span>
+                    </a>
+                }
+            </div>
+        </section>
+    </div>
+</div>

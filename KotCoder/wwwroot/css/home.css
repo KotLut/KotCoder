@@ -136,6 +136,9 @@ main em { font-style: normal; }
     box-shadow: 0 0 0 4px #22252a, 0 6px 15px #10131880;
     font: bold 26px var(--mono);
 }
+.avatar { position: relative; overflow: hidden; }
+.avatar .portrait { position: absolute; inset: 0; display: grid; place-items: center; background: var(--paper); }
+.avatar .portrait pre { color: var(--ink); }
 .avatar + .avatar { margin-left: -10px; }
 .avatar.mascot { font-size: clamp(14px, 1.55vw, 20px); z-index: 1; background: #f2c577; color: #392410; }
 .tone-0 { background: #53372d; }

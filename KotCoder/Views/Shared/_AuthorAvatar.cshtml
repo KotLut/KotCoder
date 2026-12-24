@@ -1,0 +1,12 @@
+@model KotCoder.Models.Author
+@using System.Globalization
+<div class="avatar tone-@(Model.Id % 4)" title="@Model.Name" aria-hidden="true">
+    @if (Model.Avatar == null)
+    {
+        @StringInfo.GetNextTextElement(Model.Name).ToUpperInvariant()
+    }
+    else
+    {
+        <partial name="_Portrait" model="Model.Avatar" />
+    }
+</div>

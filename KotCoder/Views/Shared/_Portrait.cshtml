@@ -1,0 +1,10 @@
+@model KotCoder.Models.Picture
+@using KotCoder.Services
+@{
+    int rgb = Convert.ToInt32(Model.Color.Substring(1), 16);
+    double brightness = .299 * (rgb >> 16) + .587 * ((rgb >> 8) & 255) + .114 * (rgb & 255);
+    string paper = brightness < 120 ? "#edf2fa" : "#0b111a";
+}
+<div class="portrait" style="--ink: @Model.Color; --paper: @paper" aria-hidden="true">
+    <pre><code>@(RleCodec.Decode(Model.EncodedData) ?? "<?>")</code></pre>
+</div>

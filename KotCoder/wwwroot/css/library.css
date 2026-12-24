@@ -1,0 +1,111 @@
+.gallery {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr));
+    gap: 20px;
+    align-items: start;
+}
+.gallery.packed { grid-auto-rows: 4px; row-gap: 0; }
+.pin {
+    min-width: 0;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    overflow: hidden;
+    transition: border-color .2s, box-shadow .2s;
+}
+.pin:is(:hover, :focus-within) { border-color: #60e7cf91; box-shadow: 0 10px 24px #0003; }
+.pin-art, .picture-viewer pre {
+    color: var(--ink);
+    background: radial-gradient(ellipse at center, color-mix(in srgb, currentColor 7%, transparent), transparent 80%), var(--paper, #0b111a);
+}
+.pin-art { position: relative; overflow: auto; max-height: 420px; }
+.gallery pre, .picture-viewer pre { font: 16px/1.18 var(--mono); tab-size: 4; }
+.gallery code, .picture-viewer code { font: inherit; }
+.pin-art pre { width: max-content; margin: auto; padding: 18px; }
+.packed .pin-art { overflow: hidden; }
+.packed .pin-art pre {
+    padding: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(var(--fit, 1));
+}
+.pin-error { padding: 40px 18px; color: #ff9aab; }
+.pin-art button {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border: none;
+    background: transparent;
+    cursor: zoom-in;
+}
+.pin-art button:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.pin-art svg {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 6px;
+    border-radius: 8px;
+    background: #101923df;
+    color: white;
+}
+.pin-caption {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 10px;
+    padding: 10px 16px;
+    border-top: 1px solid var(--line);
+}
+.pin h2 {
+    margin: 0;
+    font-size: 16px;
+    line-height: 24px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transform-origin: left center;
+}
+.pin small { color: var(--muted); font: 13px var(--mono); }
+.pin-actions { display: flex; gap: 8px; grid-column: 1 / -1; }
+.pin-actions a, .picture-viewer button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #344251;
+    background: #101720;
+    border-radius: 9px;
+    cursor: pointer;
+    color: var(--tone, var(--accent));
+}
+.pin-actions .remove { margin-left: auto; color: #ff9aab; }
+.pin-actions svg, .picture-viewer svg { width: 19px; height: 19px; color: inherit; }
+.pin-actions a:hover, .picture-viewer button:hover { border-color: currentColor; }
+@media (hover: hover) and (pointer: fine) {
+    .pin h2, .pin small, .pin-actions, .pin-art svg { transition: transform .2s, opacity .2s; }
+    .pin h2 { transform: scale(.88); }
+    .pin:not(:hover, :focus-within) h2 { transform: translateY(22px); }
+    .pin:not(:hover, :focus-within) small { transform: translateY(22px); }
+    .pin:not(:hover, :focus-within) .pin-actions { opacity: 0; transform: translateY(6px); pointer-events: none; }
+    .pin:not(:hover, :focus-within) .pin-art svg { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pin, .pin h2, .pin small, .pin-actions, .pin-art svg { transition: none; }
+}
+.picture-viewer {
+    width: min(94vw, 1000px);
+    padding: 0;
+    background: var(--panel);
+    color: inherit;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+.picture-viewer::backdrop { background: #05090ede; }
+.picture-viewer form { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; }
+.picture-viewer button { flex-shrink: 0; }
+.picture-viewer h2 { margin: 0; overflow-wrap: anywhere; font-size: 18px; }
+.picture-viewer pre { max-height: 68vh; overflow: auto; padding: 32px; }
+.picture-viewer code { display: block; width: max-content; margin: auto; }
+body:has(.picture-viewer[open]) { overflow: hidden; }

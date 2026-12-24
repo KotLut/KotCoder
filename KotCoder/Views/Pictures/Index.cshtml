@@ -1,6 +1,10 @@
 @model IReadOnlyList<KotCoder.Models.Picture>
+@using KotCoder.Services
 @{
     ViewData["Title"] = "Библиотека";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/library.css" asp-append-version="true" />
 }
 <div class="record-bar">
     <h1>Библиотека</h1>
@@ -17,14 +21,53 @@
         <p>Добавьте рисунок, затем откройте «Состав» в нужном альбоме.</p>
     </div>
 }
-@foreach (KotCoder.Models.Picture picture in Model)
+else
 {
-    <article class="record-panel record-info">
-        <partial name="_Picture" model="picture" />
-        <div class="record-actions">
-            <a asp-controller="Codec" asp-action="Index" asp-route-id="@picture.Id">Открыть в кодировщике</a>
-            <a asp-action="Edit" asp-route-id="@picture.Id">Изменить</a>
-            <a class="danger" asp-action="Delete" asp-route-id="@picture.Id">Удалить</a>
-        </div>
-    </article>
+    <div class="gallery">
+        @foreach (KotCoder.Models.Picture picture in Model)
+        {
+            string? art = RleCodec.Decode(picture.EncodedData);
+            <article class="pin" aria-labelledby="picture-@picture.Id">
+                @if (art == null)
+                {
+                    <p class="pin-error" role="alert">Не удалось прочитать рисунок.</p>
+                }
+                else
+                {
+                    <div class="pin-art" style="--ink: @picture.Color">
+                        <pre><code>@art</code></pre>
+                        <button type="button" hidden aria-label="Увеличить — @picture.Title" aria-haspopup="dialog">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg>
+                        </button>
+                    </div>
+                }
+                <div class="pin-caption">
+                    <h2 id="picture-@picture.Id" title="@picture.Title">@picture.Title</h2>
+                    <small>#@picture.Id</small>
+                    <div class="pin-actions">
+                        <a class="coder" asp-controller="Codec" asp-action="Index" asp-route-id="@picture.Id"
+                           aria-label="Открыть в кодировщике" title="Открыть в кодировщике">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg>
+                        </a>
+                        <a asp-action="Edit" asp-route-id="@picture.Id" aria-label="Изменить" title="Изменить">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg>
+                        </a>
+                        <a class="remove" asp-action="Delete" asp-route-id="@picture.Id" aria-label="Удалить" title="Удалить">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </article>
+        }
+    </div>
+    <dialog class="picture-viewer" aria-labelledby="viewer-title">
+        <form method="dialog">
+            <h2 id="viewer-title"></h2>
+            <button type="submit" aria-label="Закрыть" autofocus>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+            </button>
+        </form>
+        <pre tabindex="0"><code></code></pre>
+    </dialog>
+    <script src="~/js/library.js" asp-append-version="true" defer></script>
 }

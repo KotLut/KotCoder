@@ -15,12 +15,17 @@ namespace KotCoder.Models
         /// <param name="id">Идентификатор записи.</param>
         /// <param name="name">Имя или псевдоним.</param>
         /// <param name="description">Описание автора, если оно задано.</param>
-        public Author(long id, string name, string? description)
+        /// <param name="avatar">Выбранный рисунок или null.</param>
+        public Author(long id, string name, string? description, Picture? avatar = null)
         {
             _id = id;
             _name = name;
             _description = description;
+            Avatar = avatar;
         }
+
+        /// <summary>Рисунок профиля из общей библиотеки.</summary>
+        public Picture? Avatar { get; }
 
         /// <summary>Идентификатор автора.</summary>
         public long Id

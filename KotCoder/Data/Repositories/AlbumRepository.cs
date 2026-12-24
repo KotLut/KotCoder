@@ -20,13 +20,21 @@ namespace KotCoder.Data.Repositories
         }
 
         /// <summary>Читает все альбомы, начиная с последних созданных.</summary>
+        /// <param name="authorId">Ключ автора или null для всех альбомов.</param>
         /// <returns>Список альбомов с именами авторов.</returns>
-        public List<Album> GetAll()
+        public List<Album> GetAll(long? authorId = null)
         {
             using SqliteConnection connection = _factory.CreateConnection();
             connection.Open();
             using SqliteCommand command = connection.CreateCommand();
-            command.CommandText = SelectAlbums + "ORDER BY a.CreatedAt DESC, a.Id DESC;";
+            command.CommandText = SelectAlbums;
+            if (authorId.HasValue)
+            {
+                command.CommandText += "WHERE a.AuthorId = $authorId ";
+                command.Parameters.AddWithValue("$authorId", authorId.Value);
+            }
+
+            command.CommandText += "ORDER BY a.CreatedAt DESC, a.Id DESC;";
             using SqliteDataReader reader = command.ExecuteReader();
             List<Album> albums = new List<Album>();
             while (reader.Read())

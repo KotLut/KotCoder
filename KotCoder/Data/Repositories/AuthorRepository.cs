@@ -8,6 +8,10 @@ namespace KotCoder.Data.Repositories
     /// </summary>
     public sealed class AuthorRepository
     {
+        internal const string SelectAuthors =
+            "SELECT p.Id, p.Title, p.EncodedData, p.Color, a.Id, a.Name, a.Description " +
+            "FROM Authors AS a LEFT JOIN Pictures AS p ON a.AvatarPictureId = p.Id ";
+
         private readonly DatabaseConnectionFactory _factory;
 
         /// <summary>Создаёт репозиторий авторов.</summary>
@@ -24,7 +28,7 @@ namespace KotCoder.Data.Repositories
             using SqliteConnection connection = _factory.CreateConnection();
             connection.Open();
             using SqliteCommand command = connection.CreateCommand();
-            command.CommandText = "SELECT Id, Name, Description FROM Authors ORDER BY Id;";
+            command.CommandText = SelectAuthors + "ORDER BY a.Id;";
             using SqliteDataReader reader = command.ExecuteReader();
             List<Author> authors = new List<Author>();
             while (reader.Read())
@@ -43,30 +47,33 @@ namespace KotCoder.Data.Repositories
             using SqliteConnection connection = _factory.CreateConnection();
             connection.Open();
             using SqliteCommand command = connection.CreateCommand();
-            command.CommandText = "SELECT Id, Name, Description FROM Authors WHERE Id = $id;";
+            command.CommandText = SelectAuthors + "WHERE a.Id = $id;";
             command.Parameters.AddWithValue("$id", id);
             using SqliteDataReader reader = command.ExecuteReader();
             return reader.Read() ? ReadAuthor(reader) : null;
         }
 
         /// <summary>Преобразует текущую строку результата в объект автора.</summary>
-        /// <param name="reader">Результат запроса с полями Id, Name и Description.</param>
+        /// <param name="reader">Результат запроса автора с аватаром.</param>
         /// <returns>Автор из текущей строки.</returns>
-        private static Author ReadAuthor(SqliteDataReader reader)
+        internal static Author ReadAuthor(SqliteDataReader reader)
         {
-            string? description = reader.IsDBNull(2) ? null : reader.GetString(2);
-            return new Author(reader.GetInt64(0), reader.GetString(1), description);
+            Picture? avatar = reader.IsDBNull(0) ? null : PictureRepository.ReadPicture(reader);
+            string? description = reader.IsDBNull(6) ? null : reader.GetString(6);
+            return new Author(reader.GetInt64(4), reader.GetString(5), description, avatar);
         }
 
         /// <summary>Добавляет автора в библиотеку.</summary>
         /// <param name="name">Имя автора.</param>
         /// <param name="description">Описание автора.</param>
-        public void Create(string name, string? description)
+        /// <param name="avatarId">Ключ рисунка профиля.</param>
+        public void Create(string name, string? description, long? avatarId)
         {
             using SqliteConnection connection = _factory.CreateConnection();
             connection.Open();
             using SqliteCommand command = connection.CreateCommand();
-            command.CommandText = "INSERT INTO Authors (Name, Description) VALUES ($name, $description);";
+            command.CommandText = "INSERT INTO Authors (Name, Description, AvatarPictureId) VALUES ($name, $description, $avatar);";
+            command.Parameters.AddWithValue("$avatar", (object?)avatarId ?? DBNull.Value);
             command.Parameters.AddWithValue("$name", name);
             command.Parameters.AddWithValue("$description", (object?)description ?? DBNull.Value);
             command.ExecuteNonQuery();
@@ -76,14 +83,16 @@ namespace KotCoder.Data.Repositories
         /// <param name="id">Идентификатор автора.</param>
         /// <param name="name">Новое имя.</param>
         /// <param name="description">Новое описание.</param>
+        /// <param name="avatarId">Ключ рисунка профиля.</param>
         /// <returns>Истина, если запись найдена и обновлена.</returns>
-        public bool Update(long id, string name, string? description)
+        public bool Update(long id, string name, string? description, long? avatarId)
         {
             using SqliteConnection connection = _factory.CreateConnection();
             connection.Open();
             using SqliteCommand command = connection.CreateCommand();
-            command.CommandText = "UPDATE Authors SET Name = $name, Description = $description WHERE Id = $id;";
+            command.CommandText = "UPDATE Authors SET Name = $name, Description = $description, AvatarPictureId = $avatar WHERE Id = $id;";
             command.Parameters.AddWithValue("$id", id);
+            command.Parameters.AddWithValue("$avatar", (object?)avatarId ?? DBNull.Value);
             command.Parameters.AddWithValue("$name", name);
             command.Parameters.AddWithValue("$description", (object?)description ?? DBNull.Value);
             return command.ExecuteNonQuery() == 1;
